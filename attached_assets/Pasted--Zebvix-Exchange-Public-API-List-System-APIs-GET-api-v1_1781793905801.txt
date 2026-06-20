@@ -1,0 +1,351 @@
+# Zebvix Exchange Public API List
+
+## System APIs
+
+GET /api/v1/ping
+
+GET /api/v1/time
+
+GET /api/v1/status
+
+GET /api/v1/exchangeInfo
+
+GET /api/v1/server/info
+
+GET /api/v1/server/version
+
+GET /api/v1/server/health
+
+GET /api/v1/server/maintenance
+
+GET /api/v1/server/statistics
+
+GET /api/v1/server/config
+
+---
+
+## Market APIs
+
+GET /api/v1/markets
+
+GET /api/v1/markets/{symbol}
+
+GET /api/v1/markets/search
+
+GET /api/v1/markets/trending
+
+GET /api/v1/markets/new
+
+GET /api/v1/markets/gainers
+
+GET /api/v1/markets/losers
+
+GET /api/v1/markets/high-volume
+
+GET /api/v1/markets/top
+
+GET /api/v1/markets/favorites
+
+GET /api/v1/markets/popular
+
+GET /api/v1/markets/featured
+
+---
+
+## Ticker APIs
+
+GET /api/v1/ticker
+
+GET /api/v1/ticker/all
+
+GET /api/v1/ticker/24hr
+
+GET /api/v1/ticker/price
+
+GET /api/v1/ticker/bookTicker
+
+GET /api/v1/ticker/mini
+
+GET /api/v1/ticker/rolling
+
+GET /api/v1/ticker/statistics
+
+---
+
+## Order Book APIs
+
+GET /api/v1/depth
+
+GET /api/v1/orderbook
+
+GET /api/v1/orderbook/full
+
+GET /api/v1/orderbook/snapshot
+
+GET /api/v1/orderbook/bids
+
+GET /api/v1/orderbook/asks
+
+GET /api/v1/orderbook/spread
+
+---
+
+## Trade APIs
+
+GET /api/v1/trades
+
+GET /api/v1/recentTrades
+
+GET /api/v1/historicalTrades
+
+GET /api/v1/aggTrades
+
+GET /api/v1/trade/history
+
+GET /api/v1/trade/statistics
+
+GET /api/v1/trade/volume
+
+---
+
+## Kline APIs
+
+GET /api/v1/klines
+
+GET /api/v1/uiKlines
+
+GET /api/v1/candles
+
+GET /api/v1/ohlcv
+
+GET /api/v1/chart/history
+
+---
+
+## Coin APIs
+
+GET /api/v1/coins
+
+GET /api/v1/coin/{symbol}
+
+GET /api/v1/assets
+
+GET /api/v1/networks
+
+GET /api/v1/network/{network}
+
+GET /api/v1/network/status
+
+GET /api/v1/deposit-fees
+
+GET /api/v1/withdraw-fees
+
+GET /api/v1/minimum-deposit
+
+GET /api/v1/minimum-withdraw
+
+GET /api/v1/confirmation-count
+
+GET /api/v1/token/info
+
+---
+
+## Spot APIs
+
+GET /api/v1/spot/pairs
+
+GET /api/v1/spot/statistics
+
+GET /api/v1/spot/top-volume
+
+GET /api/v1/spot/top-gainers
+
+GET /api/v1/spot/top-losers
+
+GET /api/v1/spot/liquidity
+
+GET /api/v1/spot/markets
+
+---
+
+## Futures APIs
+
+GET /api/v1/futures/contracts
+
+GET /api/v1/futures/index-price
+
+GET /api/v1/futures/mark-price
+
+GET /api/v1/futures/open-interest
+
+GET /api/v1/futures/funding-rate
+
+GET /api/v1/futures/insurance-fund
+
+GET /api/v1/futures/statistics
+
+GET /api/v1/futures/markets
+
+GET /api/v1/futures/leaderboard
+
+---
+
+## AI Trading APIs
+
+GET /api/v1/ai/plans
+
+GET /api/v1/ai/performance
+
+GET /api/v1/ai/statistics
+
+GET /api/v1/ai/live
+
+GET /api/v1/ai/strategies
+
+GET /api/v1/ai/leaderboard
+
+GET /api/v1/ai/top-performers
+
+GET /api/v1/ai/roi
+
+GET /api/v1/ai/profit
+
+GET /api/v1/ai/signals
+
+GET /api/v1/ai/backtest
+
+---
+
+## Earn APIs
+
+GET /api/v1/earn/plans
+
+GET /api/v1/earn/categories
+
+GET /api/v1/earn/products
+
+GET /api/v1/earn/apy
+
+GET /api/v1/earn/statistics
+
+GET /api/v1/earn/featured
+
+---
+
+## Convert APIs
+
+GET /api/v1/convert/quote
+
+GET /api/v1/convert/rates
+
+GET /api/v1/convert/supported
+
+---
+
+## Referral APIs
+
+GET /api/v1/referral/info
+
+GET /api/v1/referral/rules
+
+GET /api/v1/referral/rewards
+
+GET /api/v1/referral/statistics
+
+GET /api/v1/referral/campaigns
+
+---
+
+## Announcement APIs
+
+GET /api/v1/announcements
+
+GET /api/v1/news
+
+GET /api/v1/blog
+
+GET /api/v1/events
+
+GET /api/v1/notices
+
+GET /api/v1/promotions
+
+GET /api/v1/updates
+
+---
+
+## CMS APIs
+
+GET /api/v1/banners
+
+GET /api/v1/sliders
+
+GET /api/v1/homepage
+
+GET /api/v1/faqs
+
+GET /api/v1/support/articles
+
+GET /api/v1/pages
+
+GET /api/v1/company
+
+GET /api/v1/social-links
+
+---
+
+## Statistics APIs
+
+GET /api/v1/statistics
+
+GET /api/v1/global
+
+GET /api/v1/exchange-volume
+
+GET /api/v1/trading-volume
+
+GET /api/v1/users
+
+GET /api/v1/liquidity
+
+GET /api/v1/market-cap
+
+GET /api/v1/top-coins
+
+GET /api/v1/top-volume
+
+GET /api/v1/platform
+
+---
+
+## Public WebSocket Endpoints
+
+WS /ws/ticker
+
+WS /ws/trades
+
+WS /ws/orderbook
+
+WS /ws/depth
+
+WS /ws/market
+
+WS /ws/candles
+
+WS /ws/spot
+
+WS /ws/futures
+
+WS /ws/index-price
+
+WS /ws/mark-price
+
+WS /ws/statistics
+
+WS /ws/announcements
+
+WS /ws/ai
+
+WS /ws/earn
+
+WS /ws/global

@@ -1,0 +1,6 @@
+kind = "web"
+previewPath = "/go-service/"
+title = "CryptoX Go Service (retired)"
+version = "1.0.0"
+id = "artifacts/go-service"
+router = "path"

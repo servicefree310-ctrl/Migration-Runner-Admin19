@@ -1,0 +1,251 @@
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/payment-methods", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const rows = await db.select().from(p2pPaymentMethodsTable)
+artifacts/api-server/src/routes/p2p.ts-    .where(and(eq(p2pPaymentMethodsTable.userId, req.user!.id), eq(p2pPaymentMethodsTable.active, true)))
+artifacts/api-server/src/routes/p2p.ts-    .orderBy(desc(p2pPaymentMethodsTable.createdAt));
+artifacts/api-server/src/routes/p2p.ts-  req.log.debug({ userId: req.user!.id, count: rows.length }, "p2p payment methods listed");
+artifacts/api-server/src/routes/p2p.ts-  res.json(rows);
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/payment-methods", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const parsed = PaymentMethodBody.safeParse(req.body);
+artifacts/api-server/src/routes/p2p.ts-  if (!parsed.success) { res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  // Bank-rail methods need IFSC + holder name; UPI/wallet methods don't.
+artifacts/api-server/src/routes/p2p.ts-  const needsBank = parsed.data.method === "imps" || parsed.data.method === "neft" || parsed.data.method === "bank";
+artifacts/api-server/src/routes/p2p.ts-  if (needsBank && (!parsed.data.ifsc || !parsed.data.holderName)) {
+--
+artifacts/api-server/src/routes/p2p.ts:router.delete("/p2p/payment-methods/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  // Soft-delete: keep row so historical orders can still display the
+artifacts/api-server/src/routes/p2p.ts-  // payment label that was used at deal time.
+artifacts/api-server/src/routes/p2p.ts-  const [updated] = await db.update(p2pPaymentMethodsTable)
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/offers", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const side = String(req.query.side || "sell").toLowerCase();
+artifacts/api-server/src/routes/p2p.ts-  const coin = String(req.query.coin || "").toUpperCase();
+artifacts/api-server/src/routes/p2p.ts-  const fiat = String(req.query.fiat || "INR").toUpperCase();
+artifacts/api-server/src/routes/p2p.ts-  const method = String(req.query.method || "").toLowerCase();
+artifacts/api-server/src/routes/p2p.ts-  const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 50));
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/offers/mine", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const rows = await db.select().from(p2pOffersTable)
+artifacts/api-server/src/routes/p2p.ts-    .where(eq(p2pOffersTable.userId, req.user!.id))
+artifacts/api-server/src/routes/p2p.ts-    .orderBy(desc(p2pOffersTable.createdAt))
+artifacts/api-server/src/routes/p2p.ts-    .limit(200);
+artifacts/api-server/src/routes/p2p.ts-  req.log.debug({ userId: req.user!.id, count: rows.length }, "p2p own offers listed");
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const [offer] = await db.select().from(p2pOffersTable).where(eq(p2pOffersTable.id, id)).limit(1);
+artifacts/api-server/src/routes/p2p.ts-  if (!offer) { res.status(404).json({ error: "Offer not found" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  req.log.debug({ userId: req.user!.id, offerId: id }, "p2p offer fetched");
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/offers/:id/seller-methods", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const [offer] = await db.select().from(p2pOffersTable).where(eq(p2pOffersTable.id, id)).limit(1);
+artifacts/api-server/src/routes/p2p.ts-  if (!offer) { res.status(404).json({ error: "Offer not found" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  if (offer.userId === req.user!.id) {
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/offers", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const parsed = OfferBody.safeParse(req.body);
+artifacts/api-server/src/routes/p2p.ts-  if (!parsed.success) { res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const d = parsed.data;
+artifacts/api-server/src/routes/p2p.ts-  const u = req.user!;
+artifacts/api-server/src/routes/p2p.ts-  if (u.kycLevel < 1) { res.status(403).json({ error: "KYC Level 1 required to post P2P ads" }); return; }
+--
+artifacts/api-server/src/routes/p2p.ts:router.patch("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const parsed = OfferPatchBody.safeParse(req.body);
+artifacts/api-server/src/routes/p2p.ts-  if (!parsed.success) { res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }); return; }
+artifacts/api-server/src/routes/p2p.ts-
+--
+artifacts/api-server/src/routes/p2p.ts:router.delete("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  try {
+artifacts/api-server/src/routes/p2p.ts-    const result = await db.transaction(async (tx) => {
+artifacts/api-server/src/routes/p2p.ts-      const [existing] = await tx.select().from(p2pOffersTable)
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const parsed = OpenOrderBody.safeParse(req.body);
+artifacts/api-server/src/routes/p2p.ts-  if (!parsed.success) { res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const d = parsed.data;
+artifacts/api-server/src/routes/p2p.ts-  const me = req.user!;
+artifacts/api-server/src/routes/p2p.ts-  if (me.kycLevel < 1) { res.status(403).json({ error: "KYC Level 1 required for P2P trading" }); return; }
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const role = String(req.query.role || "all"); // buyer | seller | all
+artifacts/api-server/src/routes/p2p.ts-  const status = String(req.query.status || "all");
+artifacts/api-server/src/routes/p2p.ts-  const me = req.user!.id;
+artifacts/api-server/src/routes/p2p.ts-
+artifacts/api-server/src/routes/p2p.ts-  const conds: SQL[] = [];
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/orders/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const me = req.user!.id;
+artifacts/api-server/src/routes/p2p.ts-  const [order] = await db.select().from(p2pOrdersTable).where(eq(p2pOrdersTable.id, id)).limit(1);
+artifacts/api-server/src/routes/p2p.ts-  if (!order || (order.buyerId !== me && order.sellerId !== me && req.user!.role === "user")) {
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/mark-paid", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const utr = (req.body?.utr ? String(req.body.utr).slice(0, 60) : null);
+artifacts/api-server/src/routes/p2p.ts-
+artifacts/api-server/src/routes/p2p.ts-  try {
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/release", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  try {
+artifacts/api-server/src/routes/p2p.ts-    const result = await releaseOrder(id, req.user!.id, req.user!.role);
+artifacts/api-server/src/routes/p2p.ts-    req.log.info({ orderId: id, actorId: req.user!.id, actorRole: req.user!.role }, "p2p order released");
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/cancel", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  try {
+artifacts/api-server/src/routes/p2p.ts-    const result = await cancelOrder(id, req.user!.id, req.user!.role);
+artifacts/api-server/src/routes/p2p.ts-    req.log.info({ orderId: id, actorId: req.user!.id, actorRole: req.user!.role }, "p2p order cancelled");
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/dispute", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const parsed = DisputeBody.safeParse(req.body);
+artifacts/api-server/src/routes/p2p.ts-  if (!parsed.success) { res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const { reason, evidenceUrl } = parsed.data;
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/orders/:id/messages", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const me = req.user!.id;
+artifacts/api-server/src/routes/p2p.ts-  const isAdmin = req.user!.role === "admin" || req.user!.role === "superadmin" || req.user!.role === "support";
+artifacts/api-server/src/routes/p2p.ts-  const [o] = await db.select().from(p2pOrdersTable).where(eq(p2pOrdersTable.id, id)).limit(1);
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/messages", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const body = String(req.body?.body || "").trim();
+artifacts/api-server/src/routes/p2p.ts-  if (body.length < 1) { res.status(400).json({ error: "Message body required" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  if (body.length > 1000) { res.status(400).json({ error: "Message too long (max 1000 chars)" }); return; }
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/rate", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const parsed = RateBody.safeParse(req.body);
+artifacts/api-server/src/routes/p2p.ts-  if (!parsed.success) { res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const { score, comment } = parsed.data;
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/merchant/:userId/stats", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const userId = Number(req.params.userId);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(userId)) { res.status(400).json({ error: "Invalid userId" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const [stats] = await db.select({
+artifacts/api-server/src/routes/p2p.ts-    total: sql<number>`count(*)::int`,
+artifacts/api-server/src/routes/p2p.ts-    released: sql<number>`count(*) filter (where status = 'released')::int`,
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/admin/p2p/stats", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const [open] = await db.select({ c: sql<number>`count(*)::int` }).from(p2pOffersTable).where(eq(p2pOffersTable.status, "online"));
+artifacts/api-server/src/routes/p2p.ts-  const [orders] = await db.select({ c: sql<number>`count(*)::int` }).from(p2pOrdersTable).where(inArray(p2pOrdersTable.status, ["pending", "paid"]));
+artifacts/api-server/src/routes/p2p.ts-  const [disputes] = await db.select({ c: sql<number>`count(*)::int` }).from(p2pOrdersTable).where(eq(p2pOrdersTable.status, "disputed"));
+artifacts/api-server/src/routes/p2p.ts-  const [released] = await db.select({ c: sql<number>`count(*)::int` }).from(p2pOrdersTable).where(eq(p2pOrdersTable.status, "released"));
+artifacts/api-server/src/routes/p2p.ts-  const payload = {
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/admin/p2p/offers", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const status = String(req.query.status || "all");
+artifacts/api-server/src/routes/p2p.ts-  const conds: SQL[] = [];
+artifacts/api-server/src/routes/p2p.ts-  if (status !== "all") conds.push(eq(p2pOffersTable.status, status));
+artifacts/api-server/src/routes/p2p.ts-  const rows = await db.select().from(p2pOffersTable)
+artifacts/api-server/src/routes/p2p.ts-    .where(conds.length ? and(...conds) : undefined)
+--
+artifacts/api-server/src/routes/p2p.ts:router.patch("/admin/p2p/offers/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const status = String(req.body?.status || "");
+artifacts/api-server/src/routes/p2p.ts-  if (!["online", "offline", "suspended", "closed"].includes(status)) {
+artifacts/api-server/src/routes/p2p.ts-    res.status(400).json({ error: "status must be online/offline/suspended/closed" }); return;
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/admin/p2p/orders", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const status = String(req.query.status || "all");
+artifacts/api-server/src/routes/p2p.ts-  const conds: SQL[] = [];
+artifacts/api-server/src/routes/p2p.ts-  if (status !== "all" && (ORDER_STATUSES as readonly string[]).includes(status)) {
+artifacts/api-server/src/routes/p2p.ts-    conds.push(eq(p2pOrdersTable.status, status));
+artifacts/api-server/src/routes/p2p.ts-  }
+--
+artifacts/api-server/src/routes/p2p.ts:router.get("/admin/p2p/disputes", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  // Left-join p2p_disputes so the admin moderation panel can render the
+artifacts/api-server/src/routes/p2p.ts-  // evidence_url attached at dispute-open time. Falls back gracefully to
+artifacts/api-server/src/routes/p2p.ts-  // null for legacy disputes that pre-date migration 008.
+artifacts/api-server/src/routes/p2p.ts-  const rows = await db.select({
+artifacts/api-server/src/routes/p2p.ts-    order: p2pOrdersTable,
+--
+artifacts/api-server/src/routes/p2p.ts:router.post("/admin/p2p/disputes/:id/resolve", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/p2p.ts-  if (!Number.isFinite(id)) { res.status(400).json({ error: "Invalid id" }); return; }
+artifacts/api-server/src/routes/p2p.ts-  const parsed = ResolveDisputeBody.safeParse(req.body);
+artifacts/api-server/src/routes/p2p.ts-  if (!parsed.success) {
+artifacts/api-server/src/routes/p2p.ts-    const first = parsed.error.issues[0];
+--
+artifacts/api-server/src/routes/orders.ts:router.get("/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/orders.ts-  const statusQ = (req.query.status as string) || "all";
+artifacts/api-server/src/routes/orders.ts-  // Cursor-based pagination: pass the `cursor` id from the last item of the
+artifacts/api-server/src/routes/orders.ts-  // previous page to fetch the next page (id DESC). Defaults to newest 100.
+artifacts/api-server/src/routes/orders.ts-  const cursorId = req.query.cursor ? Number(req.query.cursor) : null;
+--
+artifacts/api-server/src/routes/orders.ts:router.get("/trades", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/orders.ts-  const pageLimit = Math.min(200, Math.max(1, Number(req.query.limit) || 100));
+artifacts/api-server/src/routes/orders.ts-  // Cursor-based pagination: pass the `cursor` id from the last item of the
+artifacts/api-server/src/routes/orders.ts-  // previous page to fetch the next page (id DESC).
+artifacts/api-server/src/routes/orders.ts-  const cursorId = req.query.cursor ? Number(req.query.cursor) : null;
+--
+artifacts/api-server/src/routes/orders.ts:router.get("/orders/:id/fills", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/orders.ts-  const orderId = Number(req.params.id);
+artifacts/api-server/src/routes/orders.ts-  if (!Number.isFinite(orderId) || orderId <= 0) {
+artifacts/api-server/src/routes/orders.ts-    res.status(400).json({ message: "Invalid order id" });
+artifacts/api-server/src/routes/orders.ts-    return;
+--
+artifacts/api-server/src/routes/orders.ts:router.get("/orders/:id/invoice", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/orders.ts-  const orderId = Number(req.params.id);
+artifacts/api-server/src/routes/orders.ts-  if (!Number.isFinite(orderId) || orderId <= 0) {
+artifacts/api-server/src/routes/orders.ts-    res.status(400).json({ message: "Invalid order id" });
+artifacts/api-server/src/routes/orders.ts-    return;
+--
+artifacts/api-server/src/routes/orders.ts:router.get("/orders/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/orders.ts-  const orderId = Number(req.params.id);
+artifacts/api-server/src/routes/orders.ts-  if (!Number.isFinite(orderId) || orderId <= 0) {
+artifacts/api-server/src/routes/orders.ts-    res.status(400).json({ error: "Invalid order id" });
+artifacts/api-server/src/routes/orders.ts-    return;
+--
+artifacts/api-server/src/routes/orders.ts:router.post("/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/orders.ts-  if ((req.user!.kycLevel ?? 0) < 1) {
+artifacts/api-server/src/routes/orders.ts-    res.status(403).json({ error: "KYC Level 1 required to place orders. Please complete KYC verification." });
+artifacts/api-server/src/routes/orders.ts-    return;
+artifacts/api-server/src/routes/orders.ts-  }
+--
+artifacts/api-server/src/routes/orders.ts:router.post("/orders/:id/cancel", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/orders.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/orders.ts-  try {
+artifacts/api-server/src/routes/orders.ts-    const order = await cancelSpotOrderById(userId, id);
+artifacts/api-server/src/routes/orders.ts-    res.json(order);
+--
+artifacts/api-server/src/routes/orders.ts:router.get("/orderbook/:symbol", async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const symbol = String(req.params.symbol || "").toUpperCase();
+artifacts/api-server/src/routes/orders.ts-  const levels = Math.min(100, Math.max(5, Number(req.query.levels) || 20));
+artifacts/api-server/src/routes/orders.ts-  const depth = await getDepth(symbol, levels);
+artifacts/api-server/src/routes/orders.ts-  res.setHeader("X-Cache", "REDIS");
+artifacts/api-server/src/routes/orders.ts-  res.json({ symbol, ...depth, ts: Date.now() });
+--
+artifacts/api-server/src/routes/orders.ts:router.get("/trades/:symbol/recent", async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts-  const symbol = String(req.params.symbol || "").toUpperCase();
+artifacts/api-server/src/routes/orders.ts-  const limit = Math.min(200, Math.max(1, Number(req.query.limit) || 50));
+artifacts/api-server/src/routes/orders.ts-  const trades = await getRecentTrades(symbol, limit);
+artifacts/api-server/src/routes/orders.ts-  res.setHeader("X-Cache", "REDIS");
+artifacts/api-server/src/routes/orders.ts-  res.json({ symbol, trades, ts: Date.now() });

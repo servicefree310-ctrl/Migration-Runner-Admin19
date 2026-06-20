@@ -1,0 +1,657 @@
+File: artifacts/api-server/src/routes/account-api-keys.ts
+router.get("/account/api-keys", requireAuth, async (req: Request, res: Response): Promise<void> => {
+router.post("/account/api-keys", requireAuth, async (req: Request, res: Response): Promise<void> => {
+router.patch("/account/api-keys/:id", requireAuth, async (req: Request, res: Response): Promise<void> => {
+router.post("/account/api-keys/:id/disable", requireAuth, async (req: Request, res: Response): Promise<void> => {
+router.post("/account/api-keys/:id/enable", requireAuth, async (req: Request, res: Response): Promise<void> => {
+router.delete("/account/api-keys/:id", requireAuth, async (req: Request, res: Response): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-ai-trading.ts
+router.get("/admin/ai-trading/plans", requireAdmin, async (_req, res): Promise<void> => {
+router.post("/admin/ai-trading/plans", requireAdmin, async (req, res): Promise<void> => {
+router.patch("/admin/ai-trading/plans/:id", requireAdmin, async (req, res): Promise<void> => {
+router.delete("/admin/ai-trading/plans/:id", requireAdmin, async (req, res): Promise<void> => {
+router.get("/admin/ai-trading/subscriptions", requireAdmin, async (_req, res): Promise<void> => {
+router.get("/admin/ai-trading/stats", requireAdmin, async (_req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-content.ts
+router.get("/admin/site-config", supportPlus, async (_req, res): Promise<void> => {
+router.put("/admin/site-config/:key", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/site-config/maintenance", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/announcements", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/announcements", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/announcements/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/announcements/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/news", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/news", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/news/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/news/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/competitions", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/competitions", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/competitions/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/competitions/:id", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/competitions/monthly", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/broadcast-notifications", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/broadcast-notifications", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/broadcast-notifications/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/broadcast-notifications/:id", adminOnly, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-exchange-settings.ts
+router.get("/admin/exchange-settings", adminAuth, async (_req, res): Promise<void> => {
+router.put("/admin/exchange-settings", adminAuth, async (req, res): Promise<void> => {
+router.post("/admin/exchange-settings/bulk", adminAuth, async (req, res): Promise<void> => {
+router.delete("/admin/exchange-settings/:key", adminAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-features.ts
+router.get("/exchange/features", async (_req, res): Promise<void> => {
+router.get("/admin/features", adminAuth, async (_req, res): Promise<void> => {
+router.put("/admin/features", adminAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-price-alerts.ts
+router.get("/admin/price-alerts", adminAuth, async (req, res): Promise<void> => {
+router.delete("/admin/price-alerts/:id", adminAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-referrals.ts
+router.get("/admin/referral-settings", requireAdmin, async (_req, res): Promise<void> => {
+router.put("/admin/referral-settings", requireAdmin, async (req, res): Promise<void> => {
+router.get("/admin/referrals", requireAdmin, async (_req, res): Promise<void> => {
+router.get("/admin/referrals/stats", requireAdmin, async (_req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-seo.ts
+router.get("/admin/seo", marketingPlus, async (_req, res): Promise<void> => {
+router.put("/admin/seo/:key", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/seo/:key", adminOnly, async (req, res): Promise<void> => {
+router.get("/robots.txt", async (_req, res): Promise<void> => {
+router.get("/sitemap.xml", async (_req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-source.ts
+router.get("/admin/source/roots", (_req: Request, res: Response) => {
+router.get("/admin/source/db/tables", async (_req: Request, res: Response) => {
+router.get("/admin/source/db/table", async (req: Request, res: Response) => {
+router.get("/admin/source/tree", async (req: Request, res: Response) => {
+router.get("/admin/source/download", async (req: Request, res: Response) => {
+router.get("/admin/source/db/download", async (req: Request, res: Response) => {
+router.get("/admin/source/file", async (req: Request, res: Response) => {
+File: artifacts/api-server/src/routes/admin-system.ts
+router.get("/admin/system-status", adminAuth, async (req: any, res): Promise<void> => {
+router.post("/admin/restart", adminAuth, async (req: any, res): Promise<void> => {
+router.get("/admin/trades", adminAuth, async (req, res): Promise<void> => {
+router.get("/admin/deposits", adminAuth, async (req, res): Promise<void> => {
+router.get("/admin/inr-transactions", adminAuth, async (req, res): Promise<void> => {
+router.put("/admin/inr-transactions/:id", adminAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-team.ts
+router.get("/company/team", async (_req, res): Promise<void> => {
+router.get("/company/media", async (req, res): Promise<void> => {
+router.get("/admin/team", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/team", adminOnly, async (req, res): Promise<void> => {
+router.put("/admin/team/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/team/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/company-media", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/company-media", adminOnly, async (req, res): Promise<void> => {
+router.put("/admin/company-media/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/company-media/:id", adminOnly, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin.ts
+router.get("/admin/stats", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/stats/volume-history", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/stats/user-growth", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/stats/activity", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/users/:id/disable-2fa", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/users/:id/force-logout", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/users/:id/freeze", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/users/:id/unfreeze", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/orders/:id/cancel", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/audit-logs", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/audit-logs/stats", adminOnly, async (_req, res): Promise<void> => {
+router.get("/admin/users", supportPlus, async (_req, res): Promise<void> => {
+router.patch("/admin/users/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/coins", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/coins", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/coins/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/coins/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/coins/binance-discover", adminOnly, async (_req, res): Promise<void> => {
+router.get("/admin/networks", supportPlus, async (req, res): Promise<void> => {
+router.post("/admin/networks/:id/test", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/networks", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/networks/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/networks/:id", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/seed/bsc-usdt", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/networks/bulk", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/pairs", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/pairs", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/pairs/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/pairs/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/bots", adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/bots", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/bots/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/bots/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/orders", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/orders/stats", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/trades", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/gateways", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/gateways", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/gateways/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/gateways/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/kyc", supportPlus, async (req, res): Promise<void> => {
+router.patch("/admin/kyc/:id", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/kyc/:id/request-rekyc", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/kyc/:id/suggest-reasons", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/kyc-settings", supportPlus, async (_req, res): Promise<void> => {
+router.patch("/admin/kyc-settings/:level", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/banks", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/banks/stats", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/banks/policy", supportPlus, async (_req, res): Promise<void> => {
+router.put("/admin/banks/policy", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/banks/:id", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/banks/:id/recheck-name", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/banks/:id/full", supportPlus, async (req, res): Promise<void> => {
+router.post("/admin/banks/:id/suggest-reject-reasons", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/inr-deposits", supportPlus, async (req, res): Promise<void> => {
+router.patch("/admin/inr-deposits/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/inr-withdrawals", supportPlus, async (req, res): Promise<void> => {
+router.patch("/admin/inr-withdrawals/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/crypto-deposits", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/crypto-deposits/stats", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/vault/status", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/vault/set-password", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/vault/verify", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/vault/reveal-mnemonic", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/user-addresses", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/user-addresses/stats", supportPlus, async (_req, res): Promise<void> => {
+router.patch("/admin/user-addresses/:id", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/user-addresses/:id/reveal", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/sweeper/status", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/sweeper/start", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/sweeper/stop", adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/sweeper/scan", adminOnly, async (_req, res): Promise<void> => {
+router.get("/admin/sweeper/auto-sweep-stats", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/crypto-deposits/:id/sweep", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/sweeper/scan/:networkId", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/crypto-deposits/:id", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/users/:id/fund", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/crypto-withdrawals", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/crypto-withdrawals/stats", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/crypto-withdrawals/:id/auto-send", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/networks/:id/hot-wallet", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/networks/auto-send-supported", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/auto-withdraw/status", supportPlus, (_req, res): void => {
+router.patch("/admin/crypto-withdrawals/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/earn-products", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/earn-products", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/earn-products/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/earn-products/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/earn-positions", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/earn-positions/:id/force-redeem", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/earn-stats", supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/earn-engine/run", adminOnly, async (_req, res): Promise<void> => {
+router.get("/admin/legal", supportPlus, async (_req, res): Promise<void> => {
+router.put("/admin/legal/:slug", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/settings", supportPlus, async (_req, res): Promise<void> => {
+router.put("/admin/settings/:key", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/otp-providers", adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/otp-providers", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/otp-providers/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/otp-providers/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/login-logs", adminOnly, async (_req, res): Promise<void> => {
+router.get("/admin/chat-threads", supportPlus, async (_req, res): Promise<void> => {
+router.get("/admin/chat-threads/:id/messages", supportPlus, async (req, res): Promise<void> => {
+router.post("/admin/chat-threads/:id/messages", supportPlus, async (req, res): Promise<void> => {
+router.patch("/admin/chat-threads/:id", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/email-configs", adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/email-configs", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/email-configs/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/email-configs/:id", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/email-configs/:id/test", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/custom-apis", adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/custom-apis", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/custom-apis/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/custom-apis/:id", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/custom-apis/:id/test", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/tds-report", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/push/device-tokens", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/push/stats", adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/push/broadcast", adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/push/send-to-user/:userId", adminOnly, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/admin-wallet-manager.ts
+router.get("/admin/wallet-manager", adminAuth, async (req, res): Promise<void> => {
+router.get("/admin/wallet-manager/:userId", adminAuth, async (req, res): Promise<void> => {
+router.get("/admin/master-wallets", adminAuth, async (_req, res): Promise<void> => {
+router.post("/admin/master-wallets", adminAuth, async (req, res): Promise<void> => {
+router.put("/admin/master-wallets/:id", adminAuth, async (req, res): Promise<void> => {
+router.delete("/admin/master-wallets/:id", adminAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/ai-chat.ts
+router.post("/ai/chat", requireAuth, async (req: Request, res: Response): Promise<void> => {
+File: artifacts/api-server/src/routes/ai-trading.ts
+router.get("/rates", (_req, res): void => {
+router.get("/ai-trading/plans", async (_req, res): Promise<void> => {
+router.get("/ai-trading/subscriptions", requireAuth, async (req, res): Promise<void> => {
+router.get("/ai-trading/earnings", requireAuth, async (req, res): Promise<void> => {
+router.get("/ai-trading/pnl-summary", requireAuth, async (req, res): Promise<void> => {
+router.post("/ai-trading/subscribe", requireAuth, async (req, res): Promise<void> => {
+router.post("/ai-trading/subscriptions/:id/cancel", requireAuth, async (req, res): Promise<void> => {
+router.get("/ai-trading/subscriptions/:id/invoice", requireAuth, async (req, res): Promise<void> => {
+router.get("/ai-trading/statement", requireAuth, async (req: any, res): Promise<void> => {
+File: artifacts/api-server/src/routes/api-aliases.ts
+router.get("/finance/wallets", (req, res, next) => {
+router.get("/finance/ledger", (req, res, next) => {
+router.get("/futures/positions", (req, res, next) => {
+router.get("/smartapi/status", (req, res, next) => {
+router.get("/copy-trading/strategies", (req, res, next) => {
+router.post("/copy-trading/follow", (req, res, next) => {
+router.get("/copy-trading/me", (req, res, next) => {
+File: artifacts/api-server/src/routes/auth.ts
+router.get("/auth/policy", async (_req, res): Promise<void> => {
+router.post("/auth/register", validate(RegisterBody), async (req, res): Promise<void> => {
+router.post("/auth/login", validate(LoginBody), async (req, res): Promise<void> => {
+router.post("/auth/challenge/send", async (req, res): Promise<void> => {
+router.post("/auth/login/verify", validate(VerifyBody), async (req, res): Promise<void> => {
+router.post("/auth/register/verify", validate(VerifyBody), async (req, res): Promise<void> => {
+router.post("/auth/verify-contact", requireAuth, async (req, res): Promise<void> => {
+router.post("/auth/logout", async (req, res): Promise<void> => {
+router.get("/auth/me", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/bots.ts
+router.get("/bots", requireAuth, async (req, res): Promise<void> => {
+router.get("/bots/:id", requireAuth, async (req, res): Promise<void> => {
+router.post("/bots", requireAuth, async (req, res): Promise<void> => {
+router.post("/bots/:id/start", requireAuth, async (req, res): Promise<void> => {
+router.post("/bots/:id/stop", requireAuth, async (req, res): Promise<void> => {
+router.delete("/bots/:id", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/broker-accounts.ts
+router.get("/broker/account", requireAuth, async (req, res): Promise<void> => {
+router.post("/broker/account", requireAuth, async (req, res): Promise<void> => {
+router.post("/broker/account/submit", requireAuth, async (req, res): Promise<void> => {
+router.post("/broker/account/connect", requireAuth, async (req, res): Promise<void> => {
+router.post("/broker/account/disconnect", requireAuth, async (req, res): Promise<void> => {
+router.get("/broker/account/refresh-token", requireAuth, async (req, res): Promise<void> => {
+router.get("/broker/account/kyc", requireAuth, async (req, res): Promise<void> => {
+router.post("/broker/account/kyc", requireAuth, async (req, res): Promise<void> => {
+router.get("/broker/portfolio", requireAuth, async (req, res): Promise<void> => {
+router.get("/broker/orders", requireAuth, async (req, res): Promise<void> => {
+router.post("/broker/orders", requireAuth, async (req, res): Promise<void> => {
+router.get("/admin/broker-applications", ...ADMIN_GUARD, async (_req, res): Promise<void> => {
+router.get("/admin/broker-applications/:id", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.patch("/admin/broker-applications/:id/approve", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.patch("/admin/broker-applications/:id/reject", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.patch("/admin/broker-applications/:id/kyc/:docId", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/content.ts
+router.get("/content/site-config", async (_req, res): Promise<void> => {
+router.get("/content/announcements", async (req, res): Promise<void> => {
+router.get("/content/news", async (req, res): Promise<void> => {
+router.get("/content/news/:slug", async (req, res): Promise<void> => {
+router.get("/content/competitions", async (_req, res): Promise<void> => {
+router.get("/content/notifications", optionalAuth, async (req, res): Promise<void> => {
+router.get("/content/chains", async (_req, res): Promise<void> => {
+router.get("/content/banners", async (_req, res): Promise<void> => {
+router.get("/content/promotions", async (_req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/convert.ts
+router.post("/convert/quote", requireAuth, async (req, res): Promise<void> => {
+router.post("/convert/execute", requireAuth, async (req, res): Promise<void> => {
+router.get("/convert/:id/invoice", requireAuth, async (req, res): Promise<void> => {
+router.get("/convert/history", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/copy-trading.ts
+router.get("/copy/leaderboard", async (req, res): Promise<void> => {
+router.get("/copy/traders/:id", async (req, res): Promise<void> => {
+router.post("/copy/become-trader", requireAuth, async (req, res): Promise<void> => {
+router.patch("/copy/me", requireAuth, async (req, res): Promise<void> => {
+router.get("/copy/me/followers", requireAuth, async (req, res): Promise<void> => {
+router.get("/copy/me/following", requireAuth, async (req, res): Promise<void> => {
+router.post("/copy/follow", requireAuth, async (req, res): Promise<void> => {
+router.patch("/copy/relations/:id", requireAuth, async (req, res): Promise<void> => {
+router.post("/copy/relations/:id/stop", requireAuth, async (req, res): Promise<void> => {
+router.get("/copy/me/profile", requireAuth, async (req, res): Promise<void> => {
+router.get("/admin/copy/traders", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/copy/traders/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/copy/stats", adminOnly, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/creator-rewards.ts
+router.post("/creator-rewards/submit", requireAuth, async (req, res): Promise<void> => {
+router.get("/creator-rewards/submissions", requireAuth, async (req, res): Promise<void> => {
+router.get("/creator-rewards/settings", async (_req, res): Promise<void> => {
+router.get("/creator-rewards/leaderboard", async (req, res): Promise<void> => {
+router.get("/admin/creator-rewards/stats", requireAdmin, async (_req, res): Promise<void> => {
+router.get("/admin/creator-rewards/submissions", requireAdmin, async (req, res): Promise<void> => {
+router.patch("/admin/creator-rewards/submissions/:id/status", requireAdmin, async (req, res): Promise<void> => {
+router.patch("/admin/creator-rewards/submissions/:id/views", requireAdmin, async (req, res): Promise<void> => {
+router.delete("/admin/creator-rewards/submissions/:id", requireRole("superadmin"), async (req, res): Promise<void> => {
+router.get("/admin/creator-rewards/leaderboard", requireAdmin, async (req, res): Promise<void> => {
+router.get("/admin/creator-rewards/settings", requireAdmin, async (_req, res): Promise<void> => {
+router.put("/admin/creator-rewards/settings", requireAdmin, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/dashboard.ts
+router.get("/dashboard/layouts", requireAuth, async (req, res): Promise<void> => {
+router.post("/dashboard/layouts", requireAuth, async (req, res): Promise<void> => {
+router.patch("/dashboard/layouts/:id", requireAuth, async (req, res): Promise<void> => {
+router.delete("/dashboard/layouts/:id", requireAuth, async (req, res): Promise<void> => {
+router.get("/watchlists", requireAuth, async (req, res): Promise<void> => {
+router.post("/watchlists", requireAuth, async (req, res): Promise<void> => {
+router.patch("/watchlists/:id", requireAuth, async (req, res): Promise<void> => {
+router.delete("/watchlists/:id", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/earn-user.ts
+router.get("/earn/products", async (_req, res): Promise<void> => {
+router.get("/earn/positions", requireAuth, async (req, res): Promise<void> => {
+router.post("/earn/subscribe", requireAuth, async (req, res): Promise<void> => {
+router.post("/earn/positions/:id/redeem", requireAuth, async (req, res): Promise<void> => {
+router.get("/earn/summary", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/fees.ts
+router.get("/fees/tiers", async (_req, res) => { res.json(await loadVipTiers()); });
+router.get("/fees/networks", async (_req, res): Promise<void> => {
+router.get("/admin/fees/tiers", requireAuth, requireRole("admin", "superadmin"), async (req, res): Promise<void> => {
+router.put("/admin/fees/tiers", requireAuth, requireRole("admin", "superadmin"), async (req, res): Promise<void> => {
+router.get("/fees/my", requireAuth, async (req, res): Promise<void> => {
+router.get("/fees/quote", optionalAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/health.ts
+router.get("/healthz", (_req, res) => {
+router.get("/readyz", async (_req, res) => {
+File: artifacts/api-server/src/routes/index.ts
+router.get("/uploads/kyc/:filename", requireAuth, (req, res): void => {
+File: artifacts/api-server/src/routes/inmem-engine-prod.ts
+router.post("/admin/inmem-engine-prod/orders", ...adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/inmem-engine-prod/orders/:dbId", ...adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/inmem-engine-prod/halt", ...adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/inmem-engine-prod/resume", ...adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/inmem-engine-prod/cancel-all", ...adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/inmem-engine-prod/orderbook/:symbol", ...adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/inmem-engine-prod/metrics", ...adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/inmem-engine-prod/snapshot", ...adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/inmem-engine-prod/shutdown", ...adminOnly, async (_req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/inmem-engine.ts
+router.post("/admin/inmem-engine/orders", ...adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/inmem-engine/orders/:symbol/:id", ...adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/inmem-engine/orderbook/:symbol", ...adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/inmem-engine/metrics", ...adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/inmem-engine/snapshot", ...adminOnly, async (_req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/inr.ts
+router.get("/payments/inr/bank-details", async (_req, res): Promise<void> => {
+router.post("/payments/inr/deposit", requireAuth, async (req: any, res): Promise<void> => {
+router.post("/payments/inr/withdraw", requireAuth, async (req: any, res): Promise<void> => {
+router.get("/payments/inr/history", requireAuth, async (req: any, res): Promise<void> => {
+router.get("/payments/inr/balance", requireAuth, async (req: any, res): Promise<void> => {
+File: artifacts/api-server/src/routes/instruments.ts
+router.get("/instruments", async (req, res): Promise<void> => {
+router.get("/instruments/:symbol", async (req, res): Promise<void> => {
+router.get("/instruments/:symbol/quote", async (req, res): Promise<void> => {
+router.post("/instruments/orders", requireAuth, async (req, res): Promise<void> => {
+router.get("/instruments/orders", requireAuth, async (req, res): Promise<void> => {
+router.get("/instruments/positions", requireAuth, async (req, res): Promise<void> => {
+router.post("/instruments/positions/:id/close", requireAuth, async (req, res): Promise<void> => {
+router.get("/admin/broker-config", adminOnly, async (_req: any, res: any): Promise<void> => {
+router.post("/admin/broker-config", adminOnly, async (req: any, res: any): Promise<void> => {
+router.post("/admin/broker-config/login", adminOnly, async (req: any, res: any): Promise<void> => {
+router.get("/admin/instruments", adminOnly, async (req: any, res: any): Promise<void> => {
+router.post("/admin/instruments", adminOnly, async (req: any, res: any): Promise<void> => {
+router.patch("/admin/instruments/:id", adminOnly, async (req: any, res: any): Promise<void> => {
+router.delete("/admin/instruments/:id", adminOnly, async (req: any, res: any): Promise<void> => {
+File: artifacts/api-server/src/routes/invoices.ts
+router.get("/orders/:id/invoice", requireAuth, async (req: any, res): Promise<void> => {
+router.get("/orders/statement", requireAuth, async (req: any, res): Promise<void> => {
+File: artifacts/api-server/src/routes/klines.ts
+router.get("/klines", async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/koinx.ts
+router.get("/koinx/trades", requireApiKey("read"), async (req, res): Promise<void> => {
+router.get("/koinx/deposits", requireApiKey("read"), async (req, res): Promise<void> => {
+router.get("/koinx/withdrawals", requireApiKey("read"), async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/ledger.ts
+router.get("/ledger", requireAuth, async (req, res): Promise<void> => {
+router.get("/ledger/summary", requireAuth, async (req, res): Promise<void> => {
+router.get("/ledger/export", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/listings-admin.ts
+router.get("/admin/listings/rules", ...ADMIN_GUARD, async (_req, res): Promise<void> => {
+router.post("/admin/listings/rules", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.patch("/admin/listings/rules/:id", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.delete("/admin/listings/rules/:id", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.get("/admin/listings/sources", ...ADMIN_GUARD, async (_req, res): Promise<void> => {
+router.patch("/admin/listings/sources/:id", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.post("/admin/listings/discover/run", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.get("/admin/listings/candidates", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.post("/admin/listings/candidates/:id/approve", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.post("/admin/listings/candidates/:id/reject", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.post("/admin/listings/candidates/bulk", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/listings.ts
+router.get("/listings/discover", async (req, res): Promise<void> => {
+router.get("/listings/trending", async (_req, res): Promise<void> => {
+router.get("/listings/chains", async (_req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/markets.ts
+router.get("/prices", (_req, res) => {
+router.get("/admin/users-search", requireAuth, supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/users/:id/full", requireAuth, supportPlus, async (req, res): Promise<void> => {
+router.patch("/admin/users/:id/full", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.post("/admin/users/:id/verify", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/funding-rates", requireAuth, supportPlus, async (req, res): Promise<void> => {
+router.post("/admin/funding-rates", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/funding-rates/:id", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/funding-rates/:id", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/futures-positions", requireAuth, supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/futures-engine/status", requireAuth, supportPlus, async (_req, res): Promise<void> => {
+router.post("/admin/futures-engine/run-funding", requireAuth, adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/futures-engine/run-risk", requireAuth, adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/futures-positions/:id/liquidate", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/api-keys", requireAuth, adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/api-keys", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/api-keys/:id", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/api-keys/:id", requireAuth, adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/coins-search", requireAuth, supportPlus, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/mt5.ts
+router.get("/mt5/servers", async (_req, res): Promise<void> => {
+router.get("/mt5/account", requireAuth, async (req, res): Promise<void> => {
+router.post("/mt5/connect", requireAuth, async (req, res): Promise<void> => {
+router.post("/mt5/disconnect", requireAuth, async (req, res): Promise<void> => {
+router.post("/mt5/orders", requireAuth, async (req, res): Promise<void> => {
+router.post("/mt5/positions/close", requireAuth, async (req, res): Promise<void> => {
+router.get("/mt5/orders", requireAuth, async (req, res): Promise<void> => {
+router.get("/mt5/positions", requireAuth, async (req, res): Promise<void> => {
+router.post("/mt5/account/:id/refresh", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/notifications.ts
+router.get("/notifications/me", requireAuth, async (req, res): Promise<void> => {
+router.get("/notifications/me/unread-count", requireAuth, async (req, res): Promise<void> => {
+router.post("/notifications/me/read-all", requireAuth, async (req, res): Promise<void> => {
+router.post("/notifications/me/:id/read", requireAuth, async (req, res): Promise<void> => {
+router.delete("/notifications/me/:id", requireAuth, async (req, res): Promise<void> => {
+router.get("/alerts/me", requireAuth, async (req, res): Promise<void> => {
+router.post("/alerts", requireAuth, async (req, res): Promise<void> => {
+router.patch("/alerts/:id", requireAuth, async (req, res): Promise<void> => {
+router.delete("/alerts/:id", requireAuth, async (req, res): Promise<void> => {
+router.post("/notifications/me/test", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/options-admin.ts
+router.get("/admin/options/contracts", ...ADMIN_GUARD, async (_req, res): Promise<void> => {
+router.post("/admin/options/contracts", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.patch("/admin/options/contracts/:id", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.delete("/admin/options/contracts/:id", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.post("/admin/options/daily-create", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+router.post("/admin/options/contracts/:id/settle", ...ADMIN_GUARD, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/options.ts
+router.get("/options/contracts", async (req, res): Promise<void> => {
+router.get("/options/contracts/:symbol/quote", async (req, res): Promise<void> => {
+router.post("/options/orders", requireAuth, async (req, res): Promise<void> => {
+router.get("/options/positions", requireAuth, async (req, res): Promise<void> => {
+router.post("/options/positions/:id/close", requireAuth, async (req, res): Promise<void> => {
+router.get("/options/orders/history", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/orders.ts
+router.get("/orders", requireAuth, async (req, res): Promise<void> => {
+router.get("/trades", requireAuth, async (req, res): Promise<void> => {
+router.get("/orders/:id/fills", requireAuth, async (req, res): Promise<void> => {
+router.get("/orders/:id/invoice", requireAuth, async (req, res): Promise<void> => {
+router.get("/orders/:id", requireAuth, async (req, res): Promise<void> => {
+router.post("/orders", requireAuth, async (req, res): Promise<void> => {
+router.post("/orders/:id/cancel", requireAuth, async (req, res): Promise<void> => {
+router.get("/orderbook/:symbol", async (req, res): Promise<void> => {
+router.get("/trades/:symbol/recent", async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/otp.ts
+router.post("/otp/send", async (req, res): Promise<void> => {
+router.post("/otp/verify", async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/p2p.ts
+router.get("/p2p/payment-methods", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/payment-methods", requireAuth, async (req, res): Promise<void> => {
+router.delete("/p2p/payment-methods/:id", requireAuth, async (req, res): Promise<void> => {
+router.get("/p2p/offers", requireAuth, async (req, res): Promise<void> => {
+router.get("/p2p/offers/mine", requireAuth, async (req, res): Promise<void> => {
+router.get("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+router.get("/p2p/offers/:id/seller-methods", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/offers", requireAuth, async (req, res): Promise<void> => {
+router.patch("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+router.delete("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/orders", requireAuth, async (req, res): Promise<void> => {
+router.get("/p2p/orders", requireAuth, async (req, res): Promise<void> => {
+router.get("/p2p/orders/:id", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/orders/:id/mark-paid", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/orders/:id/release", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/orders/:id/cancel", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/orders/:id/dispute", requireAuth, async (req, res): Promise<void> => {
+router.get("/p2p/orders/:id/messages", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/orders/:id/messages", requireAuth, async (req, res): Promise<void> => {
+router.post("/p2p/orders/:id/rate", requireAuth, async (req, res): Promise<void> => {
+router.get("/p2p/merchant/:userId/stats", requireAuth, async (req, res): Promise<void> => {
+router.get("/admin/p2p/stats", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/p2p/offers", supportPlus, async (req, res): Promise<void> => {
+router.patch("/admin/p2p/offers/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/p2p/orders", supportPlus, async (req, res): Promise<void> => {
+router.get("/admin/p2p/disputes", supportPlus, async (req, res): Promise<void> => {
+router.post("/admin/p2p/disputes/:id/resolve", adminOnly, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/payments.ts
+router.post("/inr-deposits/razorpay/order", requireAuth, async (req, res): Promise<void> => {
+router.post("/inr-deposits/razorpay/verify", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/portfolio-analytics.ts
+router.get("/portfolio/analytics/summary", requireAuth, async (req, res): Promise<void> => {
+router.get("/portfolio/analytics/history", requireAuth, async (req, res): Promise<void> => {
+router.get("/portfolio/history", requireAuth, async (req, res): Promise<void> => {
+router.get("/portfolio/analytics/tax-report", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/positions.ts
+router.get("/positions", requireAuth, async (req, res): Promise<void> => {
+router.post("/positions/open", requireAuth, async (req, res): Promise<void> => {
+router.post("/positions/:id/close", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/price-alerts.ts
+router.get("/price-alerts", requireAuth, async (req: any, res): Promise<void> => {
+router.post("/price-alerts", requireAuth, async (req: any, res): Promise<void> => {
+router.delete("/price-alerts/:id", requireAuth, async (req: any, res): Promise<void> => {
+router.patch("/price-alerts/:id/disable", requireAuth, async (req: any, res): Promise<void> => {
+File: artifacts/api-server/src/routes/promo.ts
+router.get("/banners", async (req, res): Promise<void> => {
+router.get("/promotions", async (_req, res): Promise<void> => {
+router.get("/admin/banners", adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/banners", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/banners/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/banners/:id", adminOnly, async (req, res): Promise<void> => {
+router.get("/admin/promotions", adminOnly, async (_req, res): Promise<void> => {
+router.post("/admin/promotions", adminOnly, async (req, res): Promise<void> => {
+router.patch("/admin/promotions/:id", adminOnly, async (req, res): Promise<void> => {
+router.delete("/admin/promotions/:id", adminOnly, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/public.ts
+router.get("/coins", async (_req, res): Promise<void> => {
+router.get("/networks", async (req, res): Promise<void> => {
+router.get("/pairs", async (_req, res): Promise<void> => {
+router.get("/legal/:slug", async (req, res): Promise<void> => {
+router.get("/settings", async (_req, res): Promise<void> => {
+router.get("/settings/:key", async (req, res): Promise<void> => {
+router.get("/earn-products", async (_req, res): Promise<void> => {
+router.get("/deposit-address", requireAuth, async (req, res): Promise<void> => {
+router.get("/orderbook", async (req, res): Promise<void> => {
+router.get("/recent-trades", async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/public-user.ts
+router.get("/wallets", requireAuth, async (req, res): Promise<void> => {
+router.get("/banks", requireAuth, async (req, res): Promise<void> => {
+router.post("/banks", requireAuth, async (req, res): Promise<void> => {
+router.patch("/banks/:id", requireAuth, async (req, res): Promise<void> => {
+router.delete("/banks/:id", requireAuth, async (req, res): Promise<void> => {
+router.get("/inr-withdrawals", requireAuth, async (req, res): Promise<void> => {
+router.post("/inr-withdrawals", requireAuth, async (req, res): Promise<void> => {
+router.get("/crypto-withdrawals", requireAuth, async (req, res): Promise<void> => {
+router.post("/crypto-withdrawals", requireAuth, async (req, res): Promise<void> => {
+router.get("/kyc/settings", async (_req, res): Promise<void> => {
+router.get("/kyc/my", requireAuth, async (req, res): Promise<void> => {
+router.post("/kyc/submit", requireAuth, async (req, res): Promise<void> => {
+router.get("/refer/stats", requireAuth, async (req, res): Promise<void> => {
+router.get("/gateways", async (req, res): Promise<void> => {
+router.get("/inr-deposits", requireAuth, async (req, res): Promise<void> => {
+router.post("/inr-deposits", requireAuth, async (req, res): Promise<void> => {
+router.get("/crypto-deposits", requireAuth, async (req, res): Promise<void> => {
+router.post("/crypto-deposits/notify", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/push.ts
+router.post("/push/register-token", requireAuth, async (req, res): Promise<void> => {
+router.delete("/push/register-token", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/razorpay.ts
+router.post("/payments/razorpay/create-order", requireAuth, async (req: any, res: Response): Promise<void> => {
+router.post("/payments/razorpay/verify", requireAuth, async (req: any, res: Response): Promise<void> => {
+router.post("/payments/razorpay/webhook", async (req: Request, res: Response): Promise<void> => {
+File: artifacts/api-server/src/routes/redis-admin.ts
+router.get("/redis/status", requireAuth, requireRole("admin", "superadmin"), async (_req, res) => {
+router.get("/redis/keys", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+router.delete("/redis/key", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+router.post("/redis/flush-pattern", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+router.post("/redis/flush-all", requireAuth, requireRole("superadmin"), async (_req, res) => {
+router.get("/redis/configs", requireAuth, requireRole("admin", "superadmin"), async (_req, res) => {
+router.patch("/redis/configs/:key", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+router.post("/redis/configs/reseed", requireAuth, requireRole("superadmin"), async (_req, res) => {
+router.post("/redis/warm", requireAuth, requireRole("admin", "superadmin"), async (_req, res) => {
+router.get("/matching/status", requireAuth, requireRole("admin", "superadmin", "support"), async (_req, res) => {
+router.post("/matching/toggle", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+router.post("/matching/reset-stats", requireAuth, requireRole("admin", "superadmin"), async (_req, res) => {
+router.post("/matching/run/:orderId", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+router.post("/matching/sweep", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+router.get("/matching/depth/:symbol", requireAuth, requireRole("admin", "superadmin", "support"), async (req, res) => {
+router.get("/cache/config", async (req, res) => {
+File: artifacts/api-server/src/routes/referrals.ts
+router.get("/referrals", requireAuth, async (req, res): Promise<void> => {
+router.get("/refer/stats", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/security.ts
+router.get("/security/me", requireAuth, async (req, res): Promise<void> => {
+router.patch("/security/login-prefs", requireAuth, async (req, res): Promise<void> => {
+router.post("/security/2fa/enable", requireAuth, async (req, res): Promise<void> => {
+router.post("/security/2fa/disable", requireAuth, async (req, res): Promise<void> => {
+router.post("/security/sessions/revoke-others", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/smartapi.ts
+router.get("/smartapi/platform-status", requireAuth, async (_req, res): Promise<void> => {
+router.post("/smartapi/connect", requireAuth, async (req, res): Promise<void> => {
+router.post("/smartapi/disconnect", requireAuth, async (req, res): Promise<void> => {
+router.post("/smartapi/refresh", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/account", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/profile", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/funds", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/holdings", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/positions", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/orders", requireAuth, async (req, res): Promise<void> => {
+router.post("/smartapi/orders", requireAuth, async (req, res): Promise<void> => {
+router.delete("/smartapi/orders/:orderId", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/quote", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/search", requireAuth, async (req, res): Promise<void> => {
+router.get("/smartapi/tradebook", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/support-tickets.ts
+router.get("/support/tickets", requireAuth, async (req: any, res): Promise<void> => {
+router.post("/support/tickets", requireAuth, async (req: any, res): Promise<void> => {
+router.get("/support/tickets/:id", requireAuth, async (req: any, res): Promise<void> => {
+router.post("/support/tickets/:id/messages", requireAuth, async (req: any, res): Promise<void> => {
+router.patch("/support/tickets/:id/close", requireAuth, async (req: any, res): Promise<void> => {
+router.get("/admin/support/tickets", adminAuth, async (req, res): Promise<void> => {
+router.get("/admin/support/tickets/:id", adminAuth, async (req, res): Promise<void> => {
+router.post("/admin/support/tickets/:id/messages", adminAuth, async (req: any, res): Promise<void> => {
+router.patch("/admin/support/tickets/:id", adminAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/support-user.ts
+router.get("/support/faqs", async (_req, res): Promise<void> => {
+router.post("/support/ai-chat", requireAuth, async (req: Request, res): Promise<void> => {
+router.get("/support/threads", requireAuth, async (req: Request, res): Promise<void> => {
+router.post("/support/threads", requireAuth, async (req: Request, res): Promise<void> => {
+router.get("/support/threads/:id", requireAuth, async (req: Request, res): Promise<void> => {
+router.post("/support/threads/:id/messages", requireAuth, async (req: Request, res): Promise<void> => {
+router.post("/support/threads/:id/close", requireAuth, async (req: Request, res): Promise<void> => {
+File: artifacts/api-server/src/routes/trading-leagues.ts
+router.get("/leagues", async (_req: Request, res: Response): Promise<void> => {
+router.get("/leagues/:id/leaderboard", async (req: Request, res: Response): Promise<void> => {
+router.get("/leagues/:id/my-rank", requireAuth, async (req: Request, res: Response): Promise<void> => {
+File: artifacts/api-server/src/routes/transfer.ts
+router.get("/transfers", requireAuth, async (req, res): Promise<void> => {
+router.post("/transfer", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/v1.ts
+router.get("/v1/system/time", (_req: Request, res: Response): void => {
+router.get("/v1/account/me", requireApiKey("read"), (req: Request, res: Response): void => {
+router.get("/v1/account/balances", requireApiKey("read"), async (req: Request, res: Response): Promise<void> => {
+File: artifacts/api-server/src/routes/web3-admin.ts
+router.get("/admin/web3/networks", ...ADMIN, async (_req, res): Promise<void> => {
+router.post("/admin/web3/networks", ...ADMIN, async (req, res): Promise<void> => {
+router.patch("/admin/web3/networks/:id", ...ADMIN, async (req, res): Promise<void> => {
+router.delete("/admin/web3/networks/:id", ...ADMIN, async (req, res): Promise<void> => {
+router.get("/admin/web3/tokens", ...ADMIN, async (req, res): Promise<void> => {
+router.post("/admin/web3/tokens", ...ADMIN, async (req, res): Promise<void> => {
+router.patch("/admin/web3/tokens/:id", ...ADMIN, async (req, res): Promise<void> => {
+router.delete("/admin/web3/tokens/:id", ...ADMIN, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/web3.ts
+router.get("/web3/networks", async (_req, res): Promise<void> => {
+router.get("/web3/tokens", async (req, res): Promise<void> => {
+router.get("/web3/wallets", requireAuth, async (req, res): Promise<void> => {
+router.post("/web3/wallets", requireAuth, async (req, res): Promise<void> => {
+router.delete("/web3/wallets/:id", requireAuth, async (req, res): Promise<void> => {
+router.post("/web3/quote", async (req, res): Promise<void> => {
+router.post("/web3/swap", requireAuth, async (req, res): Promise<void> => {
+router.post("/web3/bridge/quote", async (req, res): Promise<void> => {
+router.post("/web3/bridge", requireAuth, async (req, res): Promise<void> => {
+router.get("/web3/swaps", requireAuth, async (req, res): Promise<void> => {
+router.get("/web3/bridges", requireAuth, async (req, res): Promise<void> => {
+router.get("/web3/portfolio", requireAuth, async (req, res): Promise<void> => {
+File: artifacts/api-server/src/routes/webhooks.ts
+router.post("/webhooks/razorpay/:gatewayId",

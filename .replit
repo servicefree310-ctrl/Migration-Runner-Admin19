@@ -1,0 +1,70 @@
+modules = ["nodejs-24", "go-1.21", "postgresql-16", "python-3.11"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 8082
+externalPort = 3003
+
+[[ports]]
+localPort = 8083
+externalPort = 5173
+
+[[ports]]
+localPort = 21778
+externalPort = 5000
+
+[[ports]]
+localPort = 23004
+externalPort = 4200
+
+[[ports]]
+localPort = 23475
+externalPort = 3000
+
+[[ports]]
+localPort = 23744
+externalPort = 3002
+
+[[ports]]
+localPort = 23745
+externalPort = 3001
+
+[[ports]]
+localPort = 23746
+externalPort = 6000
+
+[userenv]
+
+[userenv.shared]
+KYC_UPLOAD_DIR = "/home/runner/workspace/uploads/kyc"
+INTERNAL_SECRET = "03416907bcb943d099f9da52270f6fb438e1f380f23c4a0a8f1569d4a9944bc4"
+AI_INTEGRATIONS_ANTHROPIC_BASE_URL = "https://api.anthropic.com"
+
+[nix]
+channel = "stable-25_05"

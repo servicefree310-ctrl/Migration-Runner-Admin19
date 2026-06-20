@@ -1,0 +1,237 @@
+artifacts/api-server/src/routes/health.ts:    try {
+artifacts/api-server/src/routes/health.ts:    } catch (e: any) {
+artifacts/api-server/src/routes/health.ts:      try {
+artifacts/api-server/src/routes/health.ts:      } catch (e: any) {
+artifacts/api-server/src/routes/account-api-keys.ts:  try { const v = JSON.parse(raw); return Array.isArray(v) ? (v as T[]) : fallback; }
+artifacts/api-server/src/routes/admin-features.ts:  try {
+artifacts/api-server/src/routes/admin-features.ts:  try {
+artifacts/api-server/src/routes/admin-features.ts:  try {
+artifacts/api-server/src/routes/admin-seo.ts:  try { return JSON.parse(v); } catch { return v; }
+artifacts/api-server/src/routes/admin-source.ts:  try {
+artifacts/api-server/src/routes/admin-source.ts:      try {
+artifacts/api-server/src/routes/admin-source.ts:  try {
+artifacts/api-server/src/routes/admin-source.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin-source.ts:  try {
+artifacts/api-server/src/routes/admin-source.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin-source.ts:  try {
+artifacts/api-server/src/routes/admin-source.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin-source.ts:  try {
+artifacts/api-server/src/routes/admin-source.ts:  } catch (err) {
+artifacts/api-server/src/routes/admin-source.ts:  try {
+artifacts/api-server/src/routes/admin-source.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin-source.ts:  try {
+artifacts/api-server/src/routes/admin-source.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/ai-chat.ts:  try {
+artifacts/api-server/src/routes/ai-chat.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/auth.ts:  try {
+artifacts/api-server/src/routes/auth.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/auth.ts:  try {
+artifacts/api-server/src/routes/auth.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/content.ts:  try { return { ...fallback, ...JSON.parse(raw) } as T; } catch { return fallback; }
+artifacts/api-server/src/routes/content.ts:  try { const v = JSON.parse(raw); return Array.isArray(v) ? v : []; } catch { return []; }
+artifacts/api-server/src/routes/convert.ts:  try {
+artifacts/api-server/src/routes/convert.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/earn-user.ts:  try {
+artifacts/api-server/src/routes/earn-user.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/earn-user.ts:  try {
+artifacts/api-server/src/routes/earn-user.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/inr.ts:  try {
+artifacts/api-server/src/routes/listings-admin.ts:  try {
+artifacts/api-server/src/routes/listings-admin.ts:  } catch (err) {
+artifacts/api-server/src/routes/listings-admin.ts:  try {
+artifacts/api-server/src/routes/listings-admin.ts:  } catch (err) {
+artifacts/api-server/src/routes/options-admin.ts:  try {
+artifacts/api-server/src/routes/options-admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/options.ts:  try {
+artifacts/api-server/src/routes/options.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/options.ts:  try {
+artifacts/api-server/src/routes/options.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/p2p.ts:    try {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/p2p.ts:  try {
+artifacts/api-server/src/routes/p2p.ts:  } catch (e) {
+artifacts/api-server/src/routes/payments.ts:  try {
+artifacts/api-server/src/routes/payments.ts:  } catch (e) {
+artifacts/api-server/src/routes/payments.ts:  try {
+artifacts/api-server/src/routes/payments.ts:  } catch (e) {
+artifacts/api-server/src/routes/positions.ts:  try {
+artifacts/api-server/src/routes/positions.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/positions.ts:  try {
+artifacts/api-server/src/routes/positions.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/redis-admin.ts:      try { await db.insert(cacheConfigsTable).values(d as any); } catch {}
+artifacts/api-server/src/routes/redis-admin.ts:  try {
+artifacts/api-server/src/routes/redis-admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/redis-admin.ts:  try {
+artifacts/api-server/src/routes/redis-admin.ts:      try {
+artifacts/api-server/src/routes/redis-admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/security.ts:  try {
+artifacts/api-server/src/routes/security.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/security.ts:  try {
+artifacts/api-server/src/routes/security.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/smartapi.ts:  try {
+artifacts/api-server/src/routes/smartapi.ts:  } catch (err: any) {
+artifacts/api-server/src/routes/support-user.ts:  try {
+artifacts/api-server/src/routes/support-user.ts:  } catch (err) {
+artifacts/api-server/src/routes/support-user.ts:  try {
+artifacts/api-server/src/routes/support-user.ts:  } catch (err: any) {
+artifacts/api-server/src/routes/support-user.ts:  try {
+artifacts/api-server/src/routes/support-user.ts:  } catch (err: any) {
+artifacts/api-server/src/routes/trading-leagues.ts:  try { return JSON.parse(raw) as T; } catch { return fallback; }
+artifacts/api-server/src/routes/transfer.ts:  try {
+artifacts/api-server/src/routes/transfer.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/web3-admin.ts:  try {
+artifacts/api-server/src/routes/web3-admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/web3-admin.ts:  try {
+artifacts/api-server/src/routes/web3-admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/web3.ts:  try {
+artifacts/api-server/src/routes/web3.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/web3.ts:  try {
+artifacts/api-server/src/routes/web3.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/web3.ts:  try {
+artifacts/api-server/src/routes/web3.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/web3.ts:  try {
+artifacts/api-server/src/routes/web3.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/web3.ts:  try {
+artifacts/api-server/src/routes/web3.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/webhooks.ts:    try { payload = JSON.parse(raw.toString("utf8")); }
+artifacts/api-server/src/routes/webhooks.ts:      try {
+artifacts/api-server/src/routes/webhooks.ts:      } catch (e) {
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:  try {
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin-referrals.ts:  try {
+artifacts/api-server/src/routes/public-user.ts:  try {
+artifacts/api-server/src/routes/public-user.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/public-user.ts:  try {
+artifacts/api-server/src/routes/public-user.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/public-user.ts:  try {
+artifacts/api-server/src/routes/public-user.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/public-user.ts:  try {
+artifacts/api-server/src/routes/public-user.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/public-user.ts:  try {
+artifacts/api-server/src/routes/public-user.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/public-user.ts:  try {
+artifacts/api-server/src/routes/public-user.ts:      try { ok = new RegExp(f.regex).test(v); } catch { ok = true; }
+artifacts/api-server/src/routes/public-user.ts:  try {
+artifacts/api-server/src/routes/public-user.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/public.ts:  try {
+artifacts/api-server/src/routes/public.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin-system.ts:  try {
+artifacts/api-server/src/routes/admin-system.ts:      try {
+artifacts/api-server/src/routes/admin-system.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try { const v = JSON.parse(rec.extra ?? "{}"); if (v && typeof v === "object") extraObj = v as Record<string, unknown>; } catch { /* ignore */ }
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:      try {
+artifacts/api-server/src/routes/admin.ts:  } catch (err: unknown) {
+artifacts/api-server/src/routes/admin.ts:      try { parsed = JSON.parse(parsed); } catch { res.status(400).json({ error: "features must be a JSON array" }); return; }
+artifacts/api-server/src/routes/admin.ts:      try { parsed = JSON.parse(parsed); } catch { res.status(400).json({ error: "fields must be a JSON array" }); return; }
+artifacts/api-server/src/routes/admin.ts:        try { new RegExp(f.regex); } catch { res.status(400).json({ error: `invalid regex for ${key}` }); return; }
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:      try {
+artifacts/api-server/src/routes/admin.ts:  } catch (err: unknown) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try { fields = pickEarnFields(b, true); }
+artifacts/api-server/src/routes/admin.ts:  catch (e) { res.status(400).json({ error: (e as Error).message }); return; }
+artifacts/api-server/src/routes/admin.ts:  try { fields = pickEarnFields(req.body ?? {}, false); }
+artifacts/api-server/src/routes/admin.ts:  catch (e) { res.status(400).json({ error: (e as Error).message }); return; }
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/admin.ts:  try {
+artifacts/api-server/src/routes/admin.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/klines.ts:    try {
+artifacts/api-server/src/routes/klines.ts:    } catch (e: any) { lastErr = e?.message || String(e); }
+artifacts/api-server/src/routes/klines.ts:  try {
+artifacts/api-server/src/routes/klines.ts:    try { ext = await fetchExternal(base, interval, limit); } catch { /* ignore */ }
+artifacts/api-server/src/routes/bicrypto.ts:  try { mkdirSync(KYC_UPLOAD_DIR, { recursive: true }); } catch { /* ignore */ }
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:    try { await db.delete(sessionsTable).where(eq(sessionsTable.token, oldSessionId)); } catch {}
+artifacts/api-server/src/routes/bicrypto.ts:    try { await db.delete(sessionsTable).where(eq(sessionsTable.token, sid)); } catch {}
+artifacts/api-server/src/routes/bicrypto.ts:    try { await db.delete(sessionsTable).where(eq(sessionsTable.token, cxSid)); } catch {}
+artifacts/api-server/src/routes/bicrypto.ts:  try { await db.delete(sessionsTable).where(eq(sessionsTable.userId, u.id)); } catch {}
+artifacts/api-server/src/routes/bicrypto.ts:    try {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:    try {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/bicrypto.ts:  try {
+artifacts/api-server/src/routes/bicrypto.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/bicrypto.ts:  try { bb = Busboy({ headers: req.headers, limits: { fileSize: 10 * 1024 * 1024 } }); }
+artifacts/api-server/src/routes/futures.ts:  try {
+artifacts/api-server/src/routes/futures.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/futures.ts:  try {
+artifacts/api-server/src/routes/futures.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/futures.ts:  try {
+artifacts/api-server/src/routes/futures.ts:      try {
+artifacts/api-server/src/routes/futures.ts:      } catch (_e) {
+artifacts/api-server/src/routes/futures.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/futures.ts:  try {
+artifacts/api-server/src/routes/futures.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/futures.ts:  try {
+artifacts/api-server/src/routes/futures.ts:      try {
+artifacts/api-server/src/routes/futures.ts:      } catch (e: any) {
+artifacts/api-server/src/routes/futures.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/orders.ts:      try {
+artifacts/api-server/src/routes/orders.ts:      } catch (e) {
+artifacts/api-server/src/routes/orders.ts:      try {
+artifacts/api-server/src/routes/orders.ts:      } catch (e) {
+artifacts/api-server/src/routes/orders.ts:  try {
+artifacts/api-server/src/routes/orders.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/orders.ts:  try {
+artifacts/api-server/src/routes/orders.ts:  } catch (e: any) {
+artifacts/api-server/src/routes/portfolio-analytics.ts:  try {
+artifacts/api-server/src/routes/fees.ts:  try {
+artifacts/api-server/src/routes/fees.ts:  } catch (e) { /* fallthrough */ }
+artifacts/api-server/src/routes/fees.ts:  try {
+artifacts/api-server/src/routes/fees.ts:  try {
+artifacts/api-server/src/routes/creator-rewards.ts:    try {
+artifacts/api-server/src/routes/creator-rewards.ts:    } catch (err) {

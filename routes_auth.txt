@@ -1,0 +1,559 @@
+artifacts/api-server/src/routes/account-api-keys.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/account-api-keys.ts:router.get("/account/api-keys", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts:router.post("/account/api-keys", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts:router.patch("/account/api-keys/:id", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts:router.post("/account/api-keys/:id/disable", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts:router.post("/account/api-keys/:id/enable", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts:router.delete("/account/api-keys/:id", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/admin-ai-trading.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-ai-trading.ts:const requireAdmin = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-content.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-content.ts:const adminOnly = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-content.ts:const supportPlus = requireRole("admin", "superadmin", "support");
+artifacts/api-server/src/routes/admin-content.ts:router.get("/admin/site-config", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.put("/admin/site-config/:key", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.post("/admin/site-config/maintenance", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.get("/admin/announcements", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.post("/admin/announcements", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.patch("/admin/announcements/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.delete("/admin/announcements/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.get("/admin/news", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.post("/admin/news", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.patch("/admin/news/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.delete("/admin/news/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.get("/admin/competitions", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.post("/admin/competitions", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.patch("/admin/competitions/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.delete("/admin/competitions/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.post("/admin/competitions/monthly", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.get("/admin/broadcast-notifications", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.post("/admin/broadcast-notifications", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.patch("/admin/broadcast-notifications/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-content.ts:router.delete("/admin/broadcast-notifications/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-exchange-settings.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-exchange-settings.ts:const adminAuth = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-exchange-settings.ts:router.get("/admin/exchange-settings", adminAuth, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-exchange-settings.ts:router.put("/admin/exchange-settings", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-exchange-settings.ts:router.post("/admin/exchange-settings/bulk", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-exchange-settings.ts:router.delete("/admin/exchange-settings/:key", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-features.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-features.ts:const adminAuth = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-features.ts:router.get("/admin/features", adminAuth, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-features.ts:router.put("/admin/features", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-price-alerts.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-price-alerts.ts:const adminAuth = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-price-alerts.ts:router.get("/admin/price-alerts", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-price-alerts.ts:router.delete("/admin/price-alerts/:id", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-seo.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-seo.ts:const adminOnly    = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-seo.ts:const marketingPlus = requireRole("admin", "superadmin", "marketing");
+artifacts/api-server/src/routes/admin-seo.ts:router.put("/admin/seo/:key", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-seo.ts:router.delete("/admin/seo/:key", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-source.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-source.ts:router.use("/admin/source", requireRole("admin", "superadmin"));
+artifacts/api-server/src/routes/admin-team.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-team.ts:const adminOnly = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-team.ts:const supportPlus = requireRole("admin", "superadmin", "support", "marketing");
+artifacts/api-server/src/routes/admin-team.ts:router.get("/admin/team", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-team.ts:router.post("/admin/team", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-team.ts:router.put("/admin/team/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-team.ts:router.delete("/admin/team/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-team.ts:router.get("/admin/company-media", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-team.ts:router.post("/admin/company-media", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-team.ts:router.put("/admin/company-media/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-team.ts:router.delete("/admin/company-media/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-wallet-manager.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-wallet-manager.ts:const adminAuth = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-wallet-manager.ts:router.get("/admin/wallet-manager", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-wallet-manager.ts:router.get("/admin/wallet-manager/:userId", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-wallet-manager.ts:router.get("/admin/master-wallets", adminAuth, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-wallet-manager.ts:router.post("/admin/master-wallets", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-wallet-manager.ts:router.put("/admin/master-wallets/:id", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-wallet-manager.ts:router.delete("/admin/master-wallets/:id", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ai-chat.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/ai-chat.ts:router.post("/ai/chat", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/ai-trading.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/ai-trading.ts:router.get("/ai-trading/subscriptions", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ai-trading.ts:router.get("/ai-trading/earnings", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ai-trading.ts:router.get("/ai-trading/pnl-summary", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ai-trading.ts:router.post("/ai-trading/subscribe", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ai-trading.ts:router.post("/ai-trading/subscriptions/:id/cancel", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ai-trading.ts:router.get("/ai-trading/subscriptions/:id/invoice", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ai-trading.ts:router.get("/ai-trading/statement", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/verify-contact", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts:router.get("/auth/me", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/broker-accounts.ts:const ADMIN_GUARD = [requireAuth, requireRole("admin", "superadmin")];
+artifacts/api-server/src/routes/broker-accounts.ts:router.get("/broker/account", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.post("/broker/account", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.post("/broker/account/submit", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.post("/broker/account/connect", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.post("/broker/account/disconnect", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.get("/broker/account/refresh-token", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.get("/broker/account/kyc", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.post("/broker/account/kyc", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.get("/broker/portfolio", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.get("/broker/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/broker-accounts.ts:router.post("/broker/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/convert.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/convert.ts:router.post("/convert/quote", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/convert.ts:router.post("/convert/execute", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/convert.ts:router.get("/convert/:id/invoice", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/convert.ts:router.get("/convert/history", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/copy-trading.ts:router.post("/copy/become-trader", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.patch("/copy/me", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.get("/copy/me/followers", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.get("/copy/me/following", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.post("/copy/follow", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.patch("/copy/relations/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.post("/copy/relations/:id/stop", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.get("/copy/me/profile", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:const adminOnly = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/copy-trading.ts:router.get("/admin/copy/traders", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.patch("/admin/copy/traders/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/copy-trading.ts:router.get("/admin/copy/stats", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/dashboard.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/dashboard.ts:router.get("/dashboard/layouts", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/dashboard.ts:router.post("/dashboard/layouts", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/dashboard.ts:router.patch("/dashboard/layouts/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/dashboard.ts:router.delete("/dashboard/layouts/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/dashboard.ts:router.get("/watchlists", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/dashboard.ts:router.post("/watchlists", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/dashboard.ts:router.patch("/watchlists/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/dashboard.ts:router.delete("/watchlists/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/earn-user.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/earn-user.ts:router.get("/earn/positions", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/earn-user.ts:router.post("/earn/subscribe", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/earn-user.ts:router.post("/earn/positions/:id/redeem", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/earn-user.ts:router.get("/earn/summary", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/inmem-engine-prod.ts:const adminOnly = [requireAuth, requireRole("admin", "superadmin")];
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.post("/admin/inmem-engine-prod/orders", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.delete("/admin/inmem-engine-prod/orders/:dbId", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.post("/admin/inmem-engine-prod/halt", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.post("/admin/inmem-engine-prod/resume", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.post("/admin/inmem-engine-prod/cancel-all", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.get("/admin/inmem-engine-prod/orderbook/:symbol", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.get("/admin/inmem-engine-prod/metrics", ...adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.post("/admin/inmem-engine-prod/snapshot", ...adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine-prod.ts:router.post("/admin/inmem-engine-prod/shutdown", ...adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/inmem-engine.ts:const adminOnly = [requireAuth, requireRole("admin", "superadmin")];
+artifacts/api-server/src/routes/inmem-engine.ts:router.post("/admin/inmem-engine/orders", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine.ts:router.delete("/admin/inmem-engine/orders/:symbol/:id", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine.ts:router.get("/admin/inmem-engine/orderbook/:symbol", ...adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine.ts:router.get("/admin/inmem-engine/metrics", ...adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/inmem-engine.ts:router.post("/admin/inmem-engine/snapshot", ...adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/inr.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/inr.ts:router.post("/payments/inr/deposit", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/inr.ts:router.post("/payments/inr/withdraw", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/inr.ts:router.get("/payments/inr/history", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/inr.ts:router.get("/payments/inr/balance", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts: *   POST   /instruments/orders               — place order (requireAuth)
+artifacts/api-server/src/routes/instruments.ts: *   GET    /instruments/orders               — user's order history (requireAuth)
+artifacts/api-server/src/routes/instruments.ts: *   GET    /instruments/positions            — user's open positions (requireAuth)
+artifacts/api-server/src/routes/instruments.ts: *   POST   /instruments/positions/:id/close  — close a position (requireAuth)
+artifacts/api-server/src/routes/instruments.ts: *   GET    /admin/broker-config              — get broker config (adminOnly)
+artifacts/api-server/src/routes/instruments.ts: *   POST   /admin/broker-config             — save broker config (adminOnly)
+artifacts/api-server/src/routes/instruments.ts: *   POST   /admin/broker-config/login       — trigger Angel One login (adminOnly)
+artifacts/api-server/src/routes/instruments.ts: *   GET    /admin/instruments               — list all instruments (adminOnly)
+artifacts/api-server/src/routes/instruments.ts: *   POST   /admin/instruments               — create instrument (adminOnly)
+artifacts/api-server/src/routes/instruments.ts: *   PATCH  /admin/instruments/:id           — update instrument (adminOnly)
+artifacts/api-server/src/routes/instruments.ts: *   DELETE /admin/instruments/:id           — delete instrument (adminOnly)
+artifacts/api-server/src/routes/instruments.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/instruments.ts:const adminOnly = [requireAuth, requireRole("admin", "superadmin")];
+artifacts/api-server/src/routes/instruments.ts:router.post("/instruments/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.get("/instruments/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.get("/instruments/positions", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.post("/instruments/positions/:id/close", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.get("/admin/broker-config", adminOnly, async (_req: any, res: any): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.post("/admin/broker-config", adminOnly, async (req: any, res: any): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.post("/admin/broker-config/login", adminOnly, async (req: any, res: any): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.get("/admin/instruments", adminOnly, async (req: any, res: any): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.post("/admin/instruments", adminOnly, async (req: any, res: any): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.patch("/admin/instruments/:id", adminOnly, async (req: any, res: any): Promise<void> => {
+artifacts/api-server/src/routes/instruments.ts:router.delete("/admin/instruments/:id", adminOnly, async (req: any, res: any): Promise<void> => {
+artifacts/api-server/src/routes/invoices.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/invoices.ts:router.get("/orders/:id/invoice", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/invoices.ts:router.get("/orders/statement", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/listings-admin.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/listings-admin.ts:const ADMIN_GUARD = [requireAuth, requireRole("admin", "superadmin")];
+artifacts/api-server/src/routes/markets.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/markets.ts:const supportPlus = (req: any, res: any, next: any) => {
+artifacts/api-server/src/routes/markets.ts:const adminOnly = (req: any, res: any, next: any) => {
+artifacts/api-server/src/routes/markets.ts:router.get("/admin/users-search", requireAuth, supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.get("/admin/users/:id/full", requireAuth, supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.patch("/admin/users/:id/full", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.post("/admin/users/:id/verify", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.get("/admin/funding-rates", requireAuth, supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.post("/admin/funding-rates", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.patch("/admin/funding-rates/:id", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.delete("/admin/funding-rates/:id", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.get("/admin/futures-positions", requireAuth, supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.get("/admin/futures-engine/status", requireAuth, supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.post("/admin/futures-engine/run-funding", requireAuth, adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.post("/admin/futures-engine/run-risk", requireAuth, adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.post("/admin/futures-positions/:id/liquidate", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.get("/admin/api-keys", requireAuth, adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.post("/admin/api-keys", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.patch("/admin/api-keys/:id", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.delete("/admin/api-keys/:id", requireAuth, adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/markets.ts:router.get("/admin/coins-search", requireAuth, supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/mt5.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/mt5.ts:router.get("/mt5/account", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/mt5.ts:router.post("/mt5/connect", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/mt5.ts:router.post("/mt5/disconnect", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/mt5.ts:router.post("/mt5/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/mt5.ts:router.post("/mt5/positions/close", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/mt5.ts:router.get("/mt5/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/mt5.ts:router.get("/mt5/positions", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/mt5.ts:router.post("/mt5/account/:id/refresh", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/notifications.ts:router.get("/notifications/me", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.get("/notifications/me/unread-count", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.post("/notifications/me/read-all", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.post("/notifications/me/:id/read", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.delete("/notifications/me/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.get("/alerts/me", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.post("/alerts", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.patch("/alerts/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.delete("/alerts/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/notifications.ts:router.post("/notifications/me/test", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/options-admin.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/options-admin.ts:const ADMIN_GUARD = [requireAuth, requireRole("admin", "superadmin")];
+artifacts/api-server/src/routes/options.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/options.ts:router.post("/options/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/options.ts:router.get("/options/positions", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/options.ts:router.post("/options/positions/:id/close", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/options.ts:router.get("/options/orders/history", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/p2p.ts:const adminOnly = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/p2p.ts:const supportPlus = requireRole("admin", "superadmin", "support");
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/payment-methods", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/payment-methods", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.delete("/p2p/payment-methods/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/offers", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/offers/mine", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/offers/:id/seller-methods", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/offers", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.patch("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.delete("/p2p/offers/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/orders/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/mark-paid", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/release", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/cancel", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/dispute", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/orders/:id/messages", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/messages", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/p2p/orders/:id/rate", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/p2p/merchant/:userId/stats", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/admin/p2p/stats", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/admin/p2p/offers", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.patch("/admin/p2p/offers/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/admin/p2p/orders", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.get("/admin/p2p/disputes", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/p2p.ts:router.post("/admin/p2p/disputes/:id/resolve", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/payments.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/payments.ts:router.post("/inr-deposits/razorpay/order", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/payments.ts:router.post("/inr-deposits/razorpay/verify", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/positions.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/positions.ts:router.get("/positions", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/positions.ts:router.post("/positions/open", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/positions.ts:router.post("/positions/:id/close", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/price-alerts.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/price-alerts.ts:router.get("/price-alerts", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/price-alerts.ts:router.post("/price-alerts", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/price-alerts.ts:router.delete("/price-alerts/:id", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/price-alerts.ts:router.patch("/price-alerts/:id/disable", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/promo.ts:const adminOnly = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/promo.ts:router.get("/admin/banners", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:router.post("/admin/banners", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:router.patch("/admin/banners/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:router.delete("/admin/banners/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:router.get("/admin/promotions", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:router.post("/admin/promotions", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:router.patch("/admin/promotions/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:router.delete("/admin/promotions/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/push.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/push.ts:router.post("/push/register-token", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/push.ts:router.delete("/push/register-token", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/razorpay.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/razorpay.ts:router.post("/payments/razorpay/create-order", requireAuth, async (req: any, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/razorpay.ts:router.post("/payments/razorpay/verify", requireAuth, async (req: any, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/redis-admin.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/redis-admin.ts:router.get("/redis/status", requireAuth, requireRole("admin", "superadmin"), async (_req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.get("/redis/keys", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.delete("/redis/key", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.post("/redis/flush-pattern", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.post("/redis/flush-all", requireAuth, requireRole("superadmin"), async (_req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.get("/redis/configs", requireAuth, requireRole("admin", "superadmin"), async (_req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.patch("/redis/configs/:key", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.post("/redis/configs/reseed", requireAuth, requireRole("superadmin"), async (_req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.post("/redis/warm", requireAuth, requireRole("admin", "superadmin"), async (_req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.get("/matching/status", requireAuth, requireRole("admin", "superadmin", "support"), async (_req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.post("/matching/toggle", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.post("/matching/reset-stats", requireAuth, requireRole("admin", "superadmin"), async (_req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.post("/matching/run/:orderId", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.post("/matching/sweep", requireAuth, requireRole("admin", "superadmin"), async (req, res) => {
+artifacts/api-server/src/routes/redis-admin.ts:router.get("/matching/depth/:symbol", requireAuth, requireRole("admin", "superadmin", "support"), async (req, res) => {
+artifacts/api-server/src/routes/security.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/security.ts:router.get("/security/me", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/security.ts:router.patch("/security/login-prefs", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/security.ts:router.post("/security/2fa/enable", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/security.ts:router.post("/security/2fa/disable", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/security.ts:router.post("/security/sessions/revoke-others", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/platform-status", requireAuth, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.post("/smartapi/connect", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.post("/smartapi/disconnect", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.post("/smartapi/refresh", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/account", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/profile", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/funds", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/holdings", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/positions", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.post("/smartapi/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.delete("/smartapi/orders/:orderId", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/quote", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/search", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/smartapi.ts:router.get("/smartapi/tradebook", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/support-tickets.ts:router.get("/support/tickets", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:router.post("/support/tickets", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:router.get("/support/tickets/:id", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:router.post("/support/tickets/:id/messages", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:router.patch("/support/tickets/:id/close", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:const adminAuth = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/support-tickets.ts:router.get("/admin/support/tickets", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:router.get("/admin/support/tickets/:id", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:router.post("/admin/support/tickets/:id/messages", adminAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/support-tickets.ts:router.patch("/admin/support/tickets/:id", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/support-user.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/support-user.ts:router.post("/support/ai-chat", requireAuth, async (req: Request, res): Promise<void> => {
+artifacts/api-server/src/routes/support-user.ts:router.get("/support/threads", requireAuth, async (req: Request, res): Promise<void> => {
+artifacts/api-server/src/routes/support-user.ts:router.post("/support/threads", requireAuth, async (req: Request, res): Promise<void> => {
+artifacts/api-server/src/routes/support-user.ts:router.get("/support/threads/:id", requireAuth, async (req: Request, res): Promise<void> => {
+artifacts/api-server/src/routes/support-user.ts:router.post("/support/threads/:id/messages", requireAuth, async (req: Request, res): Promise<void> => {
+artifacts/api-server/src/routes/support-user.ts:router.post("/support/threads/:id/close", requireAuth, async (req: Request, res): Promise<void> => {
+artifacts/api-server/src/routes/trading-leagues.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/trading-leagues.ts:router.get("/leagues/:id/my-rank", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/transfer.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/transfer.ts:router.get("/transfers", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/transfer.ts:router.post("/transfer", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/web3-admin.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/web3-admin.ts:const ADMIN = [requireAuth, requireRole("admin", "superadmin")];
+artifacts/api-server/src/routes/web3.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/web3.ts:router.get("/web3/wallets", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/web3.ts:router.post("/web3/wallets", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/web3.ts:router.delete("/web3/wallets/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/web3.ts:router.post("/web3/swap", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/web3.ts:router.post("/web3/bridge", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/web3.ts:router.get("/web3/swaps", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/web3.ts:router.get("/web3/bridges", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/web3.ts:router.get("/web3/portfolio", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:const adminOnly = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:r.get("/finance/whitelist", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:r.post("/finance/whitelist", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:r.delete("/finance/whitelist/:id", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:r.get("/admin/withdraw/auto-approve", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:r.put("/admin/withdraw/auto-approve", adminOnly, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/withdrawal-whitelist.ts:r.get("/finance/security-status", requireAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-referrals.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-referrals.ts:const requireAdmin = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/public-user.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/public-user.ts:router.get("/wallets", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.get("/banks", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.post("/banks", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.patch("/banks/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.delete("/banks/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.get("/inr-withdrawals", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.post("/inr-withdrawals", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.get("/crypto-withdrawals", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.post("/crypto-withdrawals", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.get("/kyc/my", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.post("/kyc/submit", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.get("/refer/stats", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.get("/inr-deposits", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.post("/inr-deposits", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.get("/crypto-deposits", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public-user.ts:router.post("/crypto-deposits/notify", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/public.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/public.ts:router.get("/deposit-address", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-system.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin-system.ts:const adminAuth = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin-system.ts:router.get("/admin/system-status", adminAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-system.ts:router.post("/admin/restart", adminAuth, async (req: any, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-system.ts:router.get("/admin/trades", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-system.ts:router.get("/admin/deposits", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-system.ts:router.get("/admin/inr-transactions", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin-system.ts:router.put("/admin/inr-transactions/:id", adminAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:import { requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/admin.ts:const adminOnly = requireRole("admin", "superadmin");
+artifacts/api-server/src/routes/admin.ts:const supportPlus = requireRole("admin", "superadmin", "support", "finance", "compliance", "marketing");
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/stats", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/stats/volume-history", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/stats/user-growth", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/stats/activity", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/users/:id/disable-2fa", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/users/:id/force-logout", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:// requireAuth middleware blocks any further API calls for that user.
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/users/:id/freeze", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/users/:id/unfreeze", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/orders/:id/cancel", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/audit-logs", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/audit-logs/stats", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/users", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/users/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/coins", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/coins", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/coins/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/coins/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/coins/binance-discover", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/networks", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/networks/:id/test", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/networks", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/networks/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/networks/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/seed/bsc-usdt", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/networks/bulk", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/pairs", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/pairs", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/pairs/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/pairs/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/bots", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/bots", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/bots/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/bots/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/orders", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/orders/stats", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/trades", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/gateways", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/gateways", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/gateways/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/gateways/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/kyc", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/kyc/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/kyc/:id/request-rekyc", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/kyc/:id/suggest-reasons", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/kyc-settings", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/kyc-settings/:level", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/banks", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/banks/stats", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/banks/policy", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.put("/admin/banks/policy", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/banks/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/banks/:id/recheck-name", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/banks/:id/full", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/banks/:id/suggest-reject-reasons", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/inr-deposits", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/inr-deposits/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/inr-withdrawals", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/inr-withdrawals/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/crypto-deposits", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/crypto-deposits/stats", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/vault/status", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/vault/set-password", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/vault/verify", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/vault/reveal-mnemonic", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/user-addresses", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/user-addresses/stats", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/user-addresses/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/user-addresses/:id/reveal", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/sweeper/status", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/sweeper/start", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/sweeper/stop", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/sweeper/scan", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/sweeper/auto-sweep-stats", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/crypto-deposits/:id/sweep", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/sweeper/scan/:networkId", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/crypto-deposits/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/users/:id/fund", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/crypto-withdrawals", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/crypto-withdrawals/stats", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/crypto-withdrawals/:id/auto-send", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/networks/:id/hot-wallet", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/networks/auto-send-supported", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/auto-withdraw/status", supportPlus, (_req, res): void => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/crypto-withdrawals/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/earn-products", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/earn-products", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/earn-products/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/earn-products/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/earn-positions", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/earn-positions/:id/force-redeem", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/earn-stats", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/earn-engine/run", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/legal", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.put("/admin/legal/:slug", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/settings", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.put("/admin/settings/:key", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/otp-providers", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/otp-providers", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/otp-providers/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/otp-providers/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/login-logs", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/chat-threads", supportPlus, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/chat-threads/:id/messages", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/chat-threads/:id/messages", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/chat-threads/:id", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/email-configs", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/email-configs", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/email-configs/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/email-configs/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/email-configs/:id/test", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/custom-apis", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/custom-apis", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.patch("/admin/custom-apis/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.delete("/admin/custom-apis/:id", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/custom-apis/:id/test", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/tds-report", supportPlus, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/push/device-tokens", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.get("/admin/push/stats", adminOnly, async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/push/broadcast", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/admin.ts:router.post("/admin/push/send-to-user/:userId", adminOnly, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/orders.ts:router.get("/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts:router.get("/trades", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts:router.get("/orders/:id/fills", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts:router.get("/orders/:id/invoice", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts:router.get("/orders/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts:router.post("/orders", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/orders.ts:router.post("/orders/:id/cancel", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/portfolio-analytics.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/portfolio-analytics.ts:router.get("/portfolio/analytics/summary", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/portfolio-analytics.ts:router.get("/portfolio/analytics/history", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/portfolio-analytics.ts:router.get("/portfolio/history", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/portfolio-analytics.ts:router.get("/portfolio/analytics/tax-report", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ledger.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/ledger.ts:router.get("/ledger", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ledger.ts:router.get("/ledger/summary", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/ledger.ts:router.get("/ledger/export", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/bots.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/bots.ts:router.get("/bots", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/bots.ts:router.get("/bots/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/bots.ts:router.post("/bots", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/bots.ts:router.post("/bots/:id/start", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/bots.ts:router.post("/bots/:id/stop", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/bots.ts:router.delete("/bots/:id", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/fees.ts:import { requireAuth, optionalAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/fees.ts:router.get("/admin/fees/tiers", requireAuth, requireRole("admin", "superadmin"), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/fees.ts:router.put("/admin/fees/tiers", requireAuth, requireRole("admin", "superadmin"), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/fees.ts:router.get("/fees/my", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/index.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/index.ts:router.get("/uploads/kyc/:filename", requireAuth, (req, res): void => {
+artifacts/api-server/src/routes/referrals.ts:import { requireAuth } from "../middlewares/auth";
+artifacts/api-server/src/routes/referrals.ts:router.get("/referrals", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/referrals.ts:router.get("/refer/stats", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/creator-rewards.ts:import { requireAuth, requireRole } from "../middlewares/auth";
+artifacts/api-server/src/routes/creator-rewards.ts:const requireAdmin = requireRole("admin", "superadmin", "marketing");
+artifacts/api-server/src/routes/creator-rewards.ts:router.post("/creator-rewards/submit", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/creator-rewards.ts:router.get("/creator-rewards/submissions", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/creator-rewards.ts:router.delete("/admin/creator-rewards/submissions/:id", requireRole("superadmin"), async (req, res): Promise<void> => {

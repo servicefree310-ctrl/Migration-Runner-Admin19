@@ -1,0 +1,31 @@
+artifacts/api-server/src/routes/account-api-keys.ts:import { z } from "zod";
+artifacts/api-server/src/routes/admin-exchange-settings.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/admin-features.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/admin-wallet-manager.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/ai-chat.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/auth.ts:import { z, type ZodSchema } from "zod";
+artifacts/api-server/src/routes/convert.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/inmem-engine-prod.ts:import { z } from "zod";
+artifacts/api-server/src/routes/inmem-engine.ts:import { z } from "zod";
+artifacts/api-server/src/routes/inr.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/instruments.ts:import { z } from "zod";
+artifacts/api-server/src/routes/koinx.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/p2p.ts:import { z } from "zod";
+artifacts/api-server/src/routes/price-alerts.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/support-tickets.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/web3.ts:import { z } from "zod";
+artifacts/api-server/src/routes/admin-referrals.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/bicrypto.ts:import { z } from "zod";
+artifacts/api-server/src/routes/orders.ts:import { z } from "zod";
+artifacts/api-server/src/routes/fees.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/creator-rewards.ts:import { z } from "zod/v4";
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/register", validate(RegisterBody), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/login", validate(LoginBody), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/login/verify", validate(VerifyBody), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/register/verify", validate(VerifyBody), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/promo.ts:  await invalidate("cache:banners:*");
+artifacts/api-server/src/routes/promo.ts:  await invalidate("cache:banners:*");
+artifacts/api-server/src/routes/promo.ts:  await invalidate("cache:banners:*");
+artifacts/api-server/src/routes/promo.ts:  await invalidate("cache:promotions:*");
+artifacts/api-server/src/routes/promo.ts:  await invalidate("cache:promotions:*");
+artifacts/api-server/src/routes/promo.ts:  await invalidate("cache:promotions:*");

@@ -1,0 +1,124 @@
+artifacts/api-server/src/routes/health.ts:router.get("/healthz", (_req, res) => {
+artifacts/api-server/src/routes/health.ts-  res.json({ status: "ok", ts: Date.now() });
+artifacts/api-server/src/routes/health.ts-});
+artifacts/api-server/src/routes/health.ts-
+artifacts/api-server/src/routes/health.ts-/**
+artifacts/api-server/src/routes/health.ts- * Readiness probe — answers "is this replica ready to serve traffic?".
+--
+artifacts/api-server/src/routes/health.ts:router.get("/readyz", async (_req, res) => {
+artifacts/api-server/src/routes/health.ts-  const checks: Record<string, { ok: boolean; ms?: number; error?: string }> = {};
+artifacts/api-server/src/routes/health.ts-
+artifacts/api-server/src/routes/health.ts-  // ── Postgres ──
+artifacts/api-server/src/routes/health.ts-  {
+artifacts/api-server/src/routes/health.ts-    const t0 = Date.now();
+--
+artifacts/api-server/src/routes/auth.ts:router.get("/auth/policy", async (_req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  const p = await loadAuthPolicy();
+artifacts/api-server/src/routes/auth.ts-  res.json({
+artifacts/api-server/src/routes/auth.ts-    signup: {
+artifacts/api-server/src/routes/auth.ts-      emailOtp: p["auth.signup_email_otp"],
+artifacts/api-server/src/routes/auth.ts-      phoneOtp: p["auth.signup_phone_otp"],
+--
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/register", validate(RegisterBody), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  const { email, phone, password, name, referralCode } = req.body as z.infer<typeof RegisterBody>;
+artifacts/api-server/src/routes/auth.ts-
+artifacts/api-server/src/routes/auth.ts-  // Pre-flight: if admin requires phone OTP at signup, the user MUST supply
+artifacts/api-server/src/routes/auth.ts-  // a phone — otherwise we'd silently let them bypass the policy.
+artifacts/api-server/src/routes/auth.ts-  const policyPre = await loadAuthPolicy();
+--
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/login", validate(LoginBody), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  const { email, password } = req.body as z.infer<typeof LoginBody>;
+artifacts/api-server/src/routes/auth.ts-  const ip = (req.headers["x-forwarded-for"] as string) || req.socket.remoteAddress || null;
+artifacts/api-server/src/routes/auth.ts-  const ua = req.headers["user-agent"] || null;
+artifacts/api-server/src/routes/auth.ts-
+artifacts/api-server/src/routes/auth.ts-  const [user] = await db
+--
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/challenge/send", async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  const { challengeToken, factor } = (req.body ?? {}) as {
+artifacts/api-server/src/routes/auth.ts-    challengeToken?: string;
+artifacts/api-server/src/routes/auth.ts-    factor?: "email" | "phone" | "twofa";
+artifacts/api-server/src/routes/auth.ts-  };
+artifacts/api-server/src/routes/auth.ts-  if (!challengeToken || (factor !== "email" && factor !== "phone" && factor !== "twofa")) {
+--
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/login/verify", validate(VerifyBody), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  const { challengeToken, emailOtpId, phoneOtpId, twoFaOtpId } = req.body as z.infer<typeof VerifyBody>;
+artifacts/api-server/src/routes/auth.ts-  const ch = getChallenge(challengeToken);
+artifacts/api-server/src/routes/auth.ts-  if (!ch || ch.purpose !== "login") {
+artifacts/api-server/src/routes/auth.ts-    res.status(410).json({ error: "Verification expired — please sign in again" });
+artifacts/api-server/src/routes/auth.ts-    return;
+--
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/register/verify", validate(VerifyBody), async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  const { challengeToken, emailOtpId, phoneOtpId } = req.body as z.infer<typeof VerifyBody>;
+artifacts/api-server/src/routes/auth.ts-  const ch = getChallenge(challengeToken);
+artifacts/api-server/src/routes/auth.ts-  if (!ch || ch.purpose !== "signup") {
+artifacts/api-server/src/routes/auth.ts-    res.status(410).json({ error: "Verification expired — please sign up again" });
+artifacts/api-server/src/routes/auth.ts-    return;
+--
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/verify-contact", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  const { channel, otpId, code } = req.body ?? {};
+artifacts/api-server/src/routes/auth.ts-  if (!channel || !otpId || !code) {
+artifacts/api-server/src/routes/auth.ts-    res.status(400).json({ error: "channel, otpId and code are required" });
+artifacts/api-server/src/routes/auth.ts-    return;
+artifacts/api-server/src/routes/auth.ts-  }
+--
+artifacts/api-server/src/routes/auth.ts:router.post("/auth/logout", async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  const token = readSessionCookie(req);
+artifacts/api-server/src/routes/auth.ts-  await destroySession(token);
+artifacts/api-server/src/routes/auth.ts-  res.clearCookie(SESSION_COOKIE, { path: "/" });
+artifacts/api-server/src/routes/auth.ts-  res.json({ ok: true });
+artifacts/api-server/src/routes/auth.ts-});
+--
+artifacts/api-server/src/routes/auth.ts:router.get("/auth/me", requireAuth, async (req, res): Promise<void> => {
+artifacts/api-server/src/routes/auth.ts-  res.json({ user: sanitizeUser(req.user!) });
+artifacts/api-server/src/routes/auth.ts-});
+artifacts/api-server/src/routes/auth.ts-
+artifacts/api-server/src/routes/auth.ts-export default router;
+--
+artifacts/api-server/src/routes/account-api-keys.ts:router.get("/account/api-keys", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/account-api-keys.ts-  const rows = await db
+artifacts/api-server/src/routes/account-api-keys.ts-    .select()
+artifacts/api-server/src/routes/account-api-keys.ts-    .from(userApiKeysTable)
+artifacts/api-server/src/routes/account-api-keys.ts-    .where(eq(userApiKeysTable.userId, userId))
+--
+artifacts/api-server/src/routes/account-api-keys.ts:router.post("/account/api-keys", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/account-api-keys.ts-
+artifacts/api-server/src/routes/account-api-keys.ts-  const parsed = CreateKeySchema.safeParse(req.body);
+artifacts/api-server/src/routes/account-api-keys.ts-  if (!parsed.success) {
+artifacts/api-server/src/routes/account-api-keys.ts-    res.status(400).json({ error: "invalid_body", details: parsed.error.flatten() });
+--
+artifacts/api-server/src/routes/account-api-keys.ts:router.patch("/account/api-keys/:id", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/account-api-keys.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/account-api-keys.ts-  if (!Number.isInteger(id) || id <= 0) { res.status(400).json({ error: "invalid_id" }); return; }
+artifacts/api-server/src/routes/account-api-keys.ts-
+artifacts/api-server/src/routes/account-api-keys.ts-  const parsed = UpdateKeySchema.safeParse(req.body);
+--
+artifacts/api-server/src/routes/account-api-keys.ts:router.post("/account/api-keys/:id/disable", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/account-api-keys.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/account-api-keys.ts-  if (!Number.isInteger(id) || id <= 0) { res.status(400).json({ error: "invalid_id" }); return; }
+artifacts/api-server/src/routes/account-api-keys.ts-
+artifacts/api-server/src/routes/account-api-keys.ts-  const [updated] = await db
+--
+artifacts/api-server/src/routes/account-api-keys.ts:router.post("/account/api-keys/:id/enable", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/account-api-keys.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/account-api-keys.ts-  if (!Number.isInteger(id) || id <= 0) { res.status(400).json({ error: "invalid_id" }); return; }
+artifacts/api-server/src/routes/account-api-keys.ts-
+artifacts/api-server/src/routes/account-api-keys.ts-  const [updated] = await db
+--
+artifacts/api-server/src/routes/account-api-keys.ts:router.delete("/account/api-keys/:id", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/account-api-keys.ts-  const userId = req.user!.id;
+artifacts/api-server/src/routes/account-api-keys.ts-  const id = Number(req.params.id);
+artifacts/api-server/src/routes/account-api-keys.ts-  if (!Number.isInteger(id) || id <= 0) { res.status(400).json({ error: "invalid_id" }); return; }
+artifacts/api-server/src/routes/account-api-keys.ts-
+artifacts/api-server/src/routes/account-api-keys.ts-  const [deleted] = await db
+--
+artifacts/api-server/src/routes/ai-chat.ts:router.post("/ai/chat", requireAuth, async (req: Request, res: Response): Promise<void> => {
+artifacts/api-server/src/routes/ai-chat.ts-  const parsed = ChatBody.safeParse(req.body);
+artifacts/api-server/src/routes/ai-chat.ts-  if (!parsed.success) {
+artifacts/api-server/src/routes/ai-chat.ts-    res.status(400).json({ error: "Invalid request body", details: parsed.error.issues });
+artifacts/api-server/src/routes/ai-chat.ts-    return;
+artifacts/api-server/src/routes/ai-chat.ts-  }

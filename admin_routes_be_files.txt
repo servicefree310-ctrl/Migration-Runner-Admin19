@@ -1,0 +1,13 @@
+admin
+admin-ai-trading
+admin-auto-invest
+admin-content
+admin-exchange-settings
+admin-features
+admin-price-alerts
+admin-referrals
+admin-seo
+admin-source
+admin-system
+admin-team
+admin-wallet-manager
