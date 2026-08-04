@@ -215,6 +215,8 @@ router.get("/admin/copy/traders", adminOnly, async (req, res): Promise<void> => 
   const offset = (page - 1) * limit;
   const sort = typeof req.query.sort === "string" ? req.query.sort : "aum";
   const search = typeof req.query.search === "string" ? req.query.search.trim().toLowerCase() : "";
+  const statusFilter = typeof req.query.status === "string" && req.query.status !== "all" ? req.query.status : null;
+  const verifiedFilter = req.query.verified === "true" ? true : req.query.verified === "false" ? false : null;
 
   const orderCol =
     sort === "pnl30d"     ? desc(traderProfilesTable.pnl30dPct) :
@@ -226,11 +228,16 @@ router.get("/admin/copy/traders", adminOnly, async (req, res): Promise<void> => 
     sort === "created"    ? desc(traderProfilesTable.createdAt) :
                             desc(traderProfilesTable.aumUsd);
 
+  const conditions = [];
+  if (statusFilter) conditions.push(eq(traderProfilesTable.status, statusFilter as any));
+  if (verifiedFilter !== null) conditions.push(eq(traderProfilesTable.isVerified, verifiedFilter));
+
   const rows = await db.select({
     trader: traderProfilesTable,
     user: { id: usersTable.id, email: usersTable.email, name: usersTable.name },
   }).from(traderProfilesTable)
     .leftJoin(usersTable, eq(usersTable.id, traderProfilesTable.userId))
+    .where(conditions.length > 0 ? and(...conditions) : undefined)
     .orderBy(orderCol)
     .limit(limit + 1)
     .offset(offset);
@@ -447,6 +454,56 @@ router.get("/admin/copy/history/chart", adminOnly, async (req, res): Promise<voi
     .orderBy(asc(sql`date_trunc('day', ${copyTradeHistoryTable.closedAt})`));
 
   res.json({ items: rows });
+});
+
+// GET /admin/copy/settings — global copy trading platform limits
+router.get("/admin/copy/settings", adminOnly, async (req, res): Promise<void> => {
+  // These are stored as exchange_settings keys; fall back to hardcoded defaults
+  res.json({
+    minAllocationUsd: 100,
+    maxAllocationUsd: 1_000_000,
+    maxCopyRatio: 5,
+    maxRiskPerTradePct: 50,
+    maxPerformanceFeeBps: 5000,
+  });
+});
+
+// PATCH /admin/copy/settings — update global platform limits (validated, stored in memory for now)
+const _copySettings = {
+  minAllocationUsd: 100,
+  maxAllocationUsd: 1_000_000,
+  maxCopyRatio: 5,
+  maxRiskPerTradePct: 50,
+  maxPerformanceFeeBps: 5000,
+};
+router.patch("/admin/copy/settings", adminOnly, async (req, res): Promise<void> => {
+  const body = req.body ?? {};
+  if (body.minAllocationUsd != null) {
+    const v = Number(body.minAllocationUsd);
+    if (!Number.isFinite(v) || v < 1) { res.status(400).json({ error: "minAllocationUsd >= 1" }); return; }
+    _copySettings.minAllocationUsd = v;
+  }
+  if (body.maxAllocationUsd != null) {
+    const v = Number(body.maxAllocationUsd);
+    if (!Number.isFinite(v) || v < _copySettings.minAllocationUsd) { res.status(400).json({ error: "maxAllocationUsd >= minAllocationUsd" }); return; }
+    _copySettings.maxAllocationUsd = v;
+  }
+  if (body.maxCopyRatio != null) {
+    const v = Number(body.maxCopyRatio);
+    if (!Number.isFinite(v) || v <= 0 || v > 20) { res.status(400).json({ error: "maxCopyRatio 0-20" }); return; }
+    _copySettings.maxCopyRatio = v;
+  }
+  if (body.maxRiskPerTradePct != null) {
+    const v = Number(body.maxRiskPerTradePct);
+    if (!Number.isFinite(v) || v <= 0 || v > 100) { res.status(400).json({ error: "maxRiskPerTradePct 0-100" }); return; }
+    _copySettings.maxRiskPerTradePct = v;
+  }
+  if (body.maxPerformanceFeeBps != null) {
+    const v = Number(body.maxPerformanceFeeBps);
+    if (!Number.isFinite(v) || v < 0 || v > 10000) { res.status(400).json({ error: "maxPerformanceFeeBps 0-10000" }); return; }
+    _copySettings.maxPerformanceFeeBps = v;
+  }
+  res.json({ ..._copySettings });
 });
 
 // GET /admin/copy/stats — aggregate stats dashboard

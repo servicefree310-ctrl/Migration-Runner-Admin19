@@ -41,9 +41,9 @@ type TraderRow = { trader: Trader; user: User | null };
 
 type CopyRelation = {
   id: number; followerId: number; traderId: number;
-  allocationUsd: string; copyRatio: string; maxRiskPct: string;
-  totalPnlUsd: string; copiedTradesCount: number;
-  status: 'active' | 'stopped'; createdAt: string; stoppedAt?: string;
+  allocationUsd: string; copyRatio: string; maxRiskPerTradePct: string;
+  totalPnlUsd: string; totalCopiedTrades: number;
+  status: 'active' | 'stopped'; startedAt: string; stoppedAt?: string;
 };
 
 type RelationRow = {
@@ -236,7 +236,7 @@ function OverviewTab({ statsQ }: { statsQ: any }) {
                     </div>
                     <div className="text-right shrink-0">
                        <div className="font-medium tabular-nums text-xs">{Number(r.relation.allocationUsd).toLocaleString("en-US")} USDT</div>
-                       <div className="text-[10px] text-muted-foreground mt-0.5">{new Date(r.relation.createdAt).toLocaleDateString()}</div>
+                       <div className="text-[10px] text-muted-foreground mt-0.5">{new Date(r.relation.startedAt ?? r.relation.createdAt).toLocaleDateString()}</div>
                     </div>
                  </div>
                ))}
@@ -511,17 +511,17 @@ function RelationsTab() {
                       <td className="px-4 py-2.5 font-medium text-xs">{row.traderName}</td>
                       <td className="px-4 py-2.5 text-right tabular-nums text-xs">{Number(r.allocationUsd).toLocaleString("en-US")} USDT</td>
                       <td className="px-4 py-2.5 text-right tabular-nums text-xs">{r.copyRatio}x</td>
-                      <td className="px-4 py-2.5 text-right tabular-nums text-xs">{r.maxRiskPct}%</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums text-xs">{r.maxRiskPerTradePct}%</td>
                       <td className="px-4 py-2.5 text-right tabular-nums text-xs">
                         <span className={pnl >= 0 ? "text-emerald-400" : "text-rose-400"}>{pnl >= 0 ? "+" : ""}{pnl.toFixed(2)}</span>
                       </td>
-                      <td className="px-4 py-2.5 text-right tabular-nums text-xs">{r.copiedTradesCount}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums text-xs">{r.totalCopiedTrades}</td>
                       <td className="px-4 py-2.5 text-center">
                         <Badge variant="outline" className={`text-[10px] uppercase tracking-wider ${r.status === 'active' ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-muted text-muted-foreground border-border"}`}>
                           {r.status}
                         </Badge>
                       </td>
-                      <td className="px-4 py-2.5 text-xs text-muted-foreground whitespace-nowrap">{new Date(r.createdAt).toLocaleDateString()}</td>
+                      <td className="px-4 py-2.5 text-xs text-muted-foreground whitespace-nowrap">{new Date(r.startedAt).toLocaleDateString()}</td>
                       <td className="px-4 py-2.5">
                         <div className="flex items-center justify-end">
                           {r.status === 'active' && (
