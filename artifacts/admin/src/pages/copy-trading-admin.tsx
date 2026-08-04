@@ -145,7 +145,7 @@ function OverviewTab({ statsQ }: { statsQ: any }) {
     queryFn: () => get<{ items: RelationRow[] }>("/admin/copy/relations?limit=5&sort=created_desc").catch(() => null),
   });
 
-  const topPerformers = stats?.topPerformers || [];
+  const topPerformers = (stats?.topPerformers || []).filter(t => t?.trader != null);
   const maxPnl = Math.max(1, ...topPerformers.map(t => Math.abs(Number(t.trader.pnl30dPct || 0))));
 
   return (

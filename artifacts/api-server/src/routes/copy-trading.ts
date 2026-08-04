@@ -527,17 +527,24 @@ router.get("/admin/copy/stats", adminOnly, async (req, res): Promise<void> => {
     totalAlloc: sql<string>`coalesce(sum(case when ${copyRelationsTable.status} = 'active' then ${copyRelationsTable.allocationUsd} else 0 end), 0)::text`,
   }).from(copyRelationsTable);
 
-  // Top performers (top 5 by 30d PnL)
-  const topPerformers = await db.select({
-    id: traderProfilesTable.id,
-    displayName: traderProfilesTable.displayName,
-    pnl30dPct: traderProfilesTable.pnl30dPct,
-    followersCount: traderProfilesTable.followersCount,
-    aumUsd: traderProfilesTable.aumUsd,
+  // Top performers (top 5 by 30d PnL) — returned as TraderRow { trader, user }
+  const topPerformersRaw = await db.select({
+    trader: traderProfilesTable,
+    user: {
+      id: usersTable.id,
+      email: usersTable.email,
+      name: usersTable.name,
+    },
   }).from(traderProfilesTable)
+    .leftJoin(usersTable, eq(traderProfilesTable.userId, usersTable.id))
     .where(eq(traderProfilesTable.isActive, true))
     .orderBy(desc(traderProfilesTable.pnl30dPct))
     .limit(5);
+
+  const topPerformers = topPerformersRaw.map(r => ({
+    trader: r.trader,
+    user: r.user ?? null,
+  }));
 
   res.json({ ...stats, ...relStats, topPerformers });
 });
