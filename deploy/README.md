@@ -99,28 +99,40 @@ The full setup script seeds all reference data automatically on a **fresh instal
 
 | Step | Command | Data populated |
 |------|---------|----------------|
-| 1 | `api-server seed` | 100 coins, networks, 200+ trading pairs |
-| 2 | `scripts seed:admin` | Admin bot wallets for market-making |
-| 3 | `scripts seed:bots` | Market maker bots for all active pairs |
+| 1 | `api-server seed` | 99 coins, 118 networks, 146 trading pairs |
+| 2 | `scripts seed:admin` | Superadmin user + 99 bot wallets for market-making |
+| 3 | `scripts seed:bots` | Market maker bots (T1/T2/T3) for all 146 pairs |
 | 4 | `scripts seed:ai-plans` | 4 AI trading plans (Starter/Growth/Pro/Elite) |
-| 5 | `scripts seed:earn` | 12 earn/staking products (USDT/BTC/ETH/SOL/ZBX) |
+| 5 | `scripts seed:earn` | 10 earn/staking products |
 | 6 | `scripts seed:kyc` | KYC level settings (L1/L2/L3 limits per PMLA) |
+| 7 | `scripts seed:fees` | Default fees, VIP tiers (1–7), futures fee tiers |
+| 8 | `scripts seed:ai-accounts` | 10 AI trader accounts (password: `AiTrader2025!`) |
+| 9 | `scripts seed:copy-trading` | 5 copy trading trader profiles |
+| 10 | `scripts seed:funding-rates` | Futures funding rates history |
+| 11 | `scripts seed:copy-history` | 10,633 copy trades (2 years of history) |
+
+> **Order matters:** Step 8 (`seed:ai-accounts`) must run before step 9 (`seed:copy-trading`) — trader profiles reference the AI account user IDs.
 
 ### Run seeds manually
 
 All seeds use upsert — safe to re-run without duplicating data.
 
 ```bash
-# Full seed (all 6 steps)
+# Full seed (all 11 steps)
 bash deploy/seed.sh
 
 # Individual seeds
 pnpm --filter @workspace/api-server run seed          # coins/networks/pairs
-pnpm --filter @workspace/scripts run seed:admin       # admin wallets
-pnpm --filter @workspace/scripts run seed:bots        # market bots
+pnpm --filter @workspace/scripts run seed:admin       # admin user + bot wallets
+pnpm --filter @workspace/scripts run seed:bots        # market maker bots
 pnpm --filter @workspace/scripts run seed:ai-plans    # AI trading plans
 pnpm --filter @workspace/scripts run seed:earn        # earn products
 pnpm --filter @workspace/scripts run seed:kyc         # KYC level settings
+pnpm --filter @workspace/scripts run seed:fees        # fee config & VIP tiers
+pnpm --filter @workspace/scripts run seed:ai-accounts # AI trader accounts
+pnpm --filter @workspace/scripts run seed:copy-trading  # copy trading profiles
+pnpm --filter @workspace/scripts run seed:funding-rates # futures funding rates
+pnpm --filter @workspace/scripts run seed:copy-history  # copy trade history
 
 # Or run all non-coin seeds at once:
 pnpm --filter @workspace/scripts run seed:all

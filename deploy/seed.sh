@@ -2,12 +2,18 @@
 # ================================================================
 #  Zebvix — Full Database Seed Script
 #  Run ONCE after a fresh install + migration to populate:
-#    1. Coins, networks, trading pairs  (api-server seed)
-#    2. Superadmin user + bot wallets   (scripts seed:admin)
-#    3. Market bots for all pairs       (scripts seed:bots)
-#    4. AI trading plans                (scripts seed:ai-plans)
-#    5. Earn / staking products         (scripts seed:earn)
-#    6. KYC level settings              (scripts seed:kyc)
+#    1.  Coins, networks, trading pairs    (api-server seed)
+#    2.  Superadmin user + bot wallets     (scripts seed:admin)
+#    3.  Market bots for all pairs         (scripts seed:bots)
+#    4.  AI trading plans                  (scripts seed:ai-plans)
+#    5.  Earn / staking products           (scripts seed:earn)
+#    6.  KYC level settings                (scripts seed:kyc)
+#    7.  Fee config & VIP tiers            (scripts seed:fees)
+#    8.  AI trader accounts ← MUST before copy-trading
+#                                          (scripts seed:ai-accounts)
+#    9.  Copy trading trader profiles      (scripts seed:copy-trading)
+#    10. Futures funding rates history     (scripts seed:funding-rates)
+#    11. Copy trading history (2 years)    (scripts seed:copy-history)
 #
 #  Usage (from repo root):
 #    DATABASE_URL="postgresql://..." bash deploy/seed.sh
@@ -96,22 +102,29 @@ DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:fees \
   && ok "Fee config seeded — see /tmp/zbx_seed_fees.log" \
   || { warn "Fee seed had issues — check /tmp/zbx_seed_fees.log"; cat /tmp/zbx_seed_fees.log | tail -5; }
 
-# ── Step 8: Copy trading profiles ───────────────────────────────────────────
-step "8/9  Copy trading trader profiles"
+# ── Step 8: AI trader accounts ───────────────────────────────────────────────
+step "8/11  AI trader accounts (needed before copy trading)"
+DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:ai-accounts \
+  > /tmp/zbx_seed_ai_accounts.log 2>&1 \
+  && ok "AI trader accounts seeded — see /tmp/zbx_seed_ai_accounts.log" \
+  || { warn "AI accounts seed had issues — check /tmp/zbx_seed_ai_accounts.log"; cat /tmp/zbx_seed_ai_accounts.log | tail -5; }
+
+# ── Step 9: Copy trading profiles ───────────────────────────────────────────
+step "9/11  Copy trading trader profiles"
 DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:copy-trading \
   > /tmp/zbx_seed_copy.log 2>&1 \
   && ok "Copy traders seeded — see /tmp/zbx_seed_copy.log" \
   || { warn "Copy trading seed had issues — check /tmp/zbx_seed_copy.log"; cat /tmp/zbx_seed_copy.log | tail -5; }
 
-# ── Step 9: Funding rates history ────────────────────────────────────────────
-step "9/9  Futures funding rates history"
+# ── Step 10: Funding rates history ────────────────────────────────────────────
+step "10/11  Futures funding rates history"
 DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:funding-rates \
   > /tmp/zbx_seed_funding.log 2>&1 \
   && ok "Funding rates seeded — see /tmp/zbx_seed_funding.log" \
   || { warn "Funding rates seed had issues — check /tmp/zbx_seed_funding.log"; cat /tmp/zbx_seed_funding.log | tail -5; }
 
-# ── Step 10: Copy trading trade history ──────────────────────────────────────
-step "10/10  Copy trading trade history (2 years)"
+# ── Step 11: Copy trading trade history ──────────────────────────────────────
+step "11/11  Copy trading trade history (2 years)"
 DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:copy-history \
   > /tmp/zbx_seed_copy_history.log 2>&1 \
   && ok "Copy trading history seeded — see /tmp/zbx_seed_copy_history.log" \

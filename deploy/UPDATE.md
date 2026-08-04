@@ -186,17 +186,24 @@ Seeds safe hain — upsert use karti hain, duplicate nahi banata:
 ```bash
 cd /opt/cryptox
 
-# Sab kuch ek saath
+# Sab kuch ek saath (11 steps)
 bash deploy/seed.sh
 
 # Alag alag
-pnpm --filter @workspace/api-server run seed          # coins, networks, pairs
-pnpm --filter @workspace/scripts run seed:admin       # admin wallets
-pnpm --filter @workspace/scripts run seed:bots        # market maker bots
-pnpm --filter @workspace/scripts run seed:ai-plans    # AI trading plans
-pnpm --filter @workspace/scripts run seed:earn        # earn products
-pnpm --filter @workspace/scripts run seed:kyc         # KYC level settings
+pnpm --filter @workspace/api-server run seed            # coins, networks, pairs
+pnpm --filter @workspace/scripts run seed:admin         # admin user + bot wallets
+pnpm --filter @workspace/scripts run seed:bots          # market maker bots
+pnpm --filter @workspace/scripts run seed:ai-plans      # AI trading plans
+pnpm --filter @workspace/scripts run seed:earn          # earn products
+pnpm --filter @workspace/scripts run seed:kyc           # KYC level settings
+pnpm --filter @workspace/scripts run seed:fees          # fee config & VIP tiers
+pnpm --filter @workspace/scripts run seed:ai-accounts   # AI trader accounts (step 8)
+pnpm --filter @workspace/scripts run seed:copy-trading  # copy trader profiles (step 9 — after ai-accounts)
+pnpm --filter @workspace/scripts run seed:funding-rates # futures funding rates
+pnpm --filter @workspace/scripts run seed:copy-history  # 2 years copy trade history
 ```
+
+> ⚠️ `seed:ai-accounts` pehle chalana zaroori hai — copy trading profiles unhi accounts ko reference karti hain.
 
 ---
 

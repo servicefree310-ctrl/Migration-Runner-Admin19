@@ -529,6 +529,61 @@ if ! $UPGRADE_MODE; then
     warn "KYC seed had issues — check /tmp/zbx_seed_kyc.log"
   fi
 
+  # 7. Fee config & VIP tiers
+  (cd "$APP_DIR" && DATABASE_URL="$DATABASE_URL" \
+    pnpm --filter @workspace/scripts run seed:fees \
+    > /tmp/zbx_seed_fees.log 2>&1) &
+  spinner $! "Seeding fee configuration & VIP tiers..."
+  if [[ $? -eq 0 ]]; then
+    ok "Fee config seeded"
+  else
+    warn "Fee seed had issues — check /tmp/zbx_seed_fees.log"
+  fi
+
+  # 8. AI trader accounts (must run before copy trading)
+  (cd "$APP_DIR" && DATABASE_URL="$DATABASE_URL" \
+    pnpm --filter @workspace/scripts run seed:ai-accounts \
+    > /tmp/zbx_seed_ai_accounts.log 2>&1) &
+  spinner $! "Seeding AI trader accounts (needed before copy trading)..."
+  if [[ $? -eq 0 ]]; then
+    ok "AI trader accounts seeded"
+  else
+    warn "AI accounts seed had issues — check /tmp/zbx_seed_ai_accounts.log"
+  fi
+
+  # 9. Copy trading trader profiles
+  (cd "$APP_DIR" && DATABASE_URL="$DATABASE_URL" \
+    pnpm --filter @workspace/scripts run seed:copy-trading \
+    > /tmp/zbx_seed_copy.log 2>&1) &
+  spinner $! "Seeding copy trading trader profiles..."
+  if [[ $? -eq 0 ]]; then
+    ok "Copy trader profiles seeded"
+  else
+    warn "Copy trading seed had issues — check /tmp/zbx_seed_copy.log"
+  fi
+
+  # 10. Futures funding rates history
+  (cd "$APP_DIR" && DATABASE_URL="$DATABASE_URL" \
+    pnpm --filter @workspace/scripts run seed:funding-rates \
+    > /tmp/zbx_seed_funding.log 2>&1) &
+  spinner $! "Seeding futures funding rates history..."
+  if [[ $? -eq 0 ]]; then
+    ok "Funding rates seeded"
+  else
+    warn "Funding rates seed had issues — check /tmp/zbx_seed_funding.log"
+  fi
+
+  # 11. Copy trading trade history (2 years of historical data)
+  (cd "$APP_DIR" && DATABASE_URL="$DATABASE_URL" \
+    pnpm --filter @workspace/scripts run seed:copy-history \
+    > /tmp/zbx_seed_copy_history.log 2>&1) &
+  spinner $! "Seeding copy trading history (2 years — may take ~30s)..."
+  if [[ $? -eq 0 ]]; then
+    ok "Copy trading history seeded"
+  else
+    warn "Copy history seed had issues — check /tmp/zbx_seed_copy_history.log"
+  fi
+
   info "All seed logs: /tmp/zbx_seed_*.log"
 else
   ok "Seed skipped — upgrade mode preserves existing data"
