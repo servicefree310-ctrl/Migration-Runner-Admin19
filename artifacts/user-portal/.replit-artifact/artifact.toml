@@ -1,13 +1,10 @@
 kind = "web"
 previewPath = "/user/"
 title = "CryptoX Exchange"
+description = "User-facing exchange portal for CryptoX. Handles spot/futures trading, wallet management, earn, P2P, and account settings."
 version = "1.0.0"
 id = "artifacts/user-portal"
 router = "path"
-
-[[integratedSkills]]
-name = "react-vite"
-version = "1.0.0"
 
 [[services]]
 name = "web"
@@ -19,8 +16,8 @@ run = "pnpm --filter @workspace/user-portal run dev"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/user-portal", "run", "build" ]
-publicDir = "artifacts/user-portal/dist/public"
 serve = "static"
+publicDir = "artifacts/user-portal/dist/public"
 
 [[services.production.rewrites]]
 from = "/*"

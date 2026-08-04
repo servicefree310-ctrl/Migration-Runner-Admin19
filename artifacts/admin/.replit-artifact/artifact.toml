@@ -1,13 +1,10 @@
 kind = "web"
 previewPath = "/admin/"
 title = "CryptoX Admin"
+description = "Admin panel for the CryptoX exchange platform. Manages users, KYC, orders, wallets, bots, and platform settings."
 version = "1.0.0"
 id = "artifacts/admin"
 router = "path"
-
-[[integratedSkills]]
-name = "react-vite"
-version = "1.0.0"
 
 [[services]]
 name = "web"
@@ -19,8 +16,8 @@ run = "pnpm --filter @workspace/admin run dev"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/admin", "run", "build" ]
-publicDir = "artifacts/admin/dist/public"
 serve = "static"
+publicDir = "artifacts/admin/dist/public"
 
 [[services.production.rewrites]]
 from = "/*"
