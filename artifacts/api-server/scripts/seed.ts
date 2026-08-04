@@ -185,6 +185,13 @@ async function seedPairs() {
 
   const pairRows: typeof pairsTable.$inferInsert[] = [];
 
+  // Symbols that support perpetual futures (T1 + T2 from bot tiers)
+  const FUTURES_SYMBOLS = new Set([
+    "BTC","ETH","BNB","SOL","XRP","ADA","AVAX","DOGE","TRX","DOT","MATIC","LINK",
+    "LTC","BCH","UNI","ATOM","ALGO","FTM","NEAR","APT","ARB","OP","AAVE","INJ",
+    "SUI","TIA","NEAR","ARB","INJ","FTM","ALGO","SOL","ADA","AVAX","DOGE",
+  ]);
+
   const add = (
     baseSymbol: string,
     quoteCoinId: number,
@@ -205,7 +212,7 @@ async function seedPairs() {
       takerFee:             "0.001",
       makerFee:             "0.001",
       tradingEnabled:       true,
-      futuresEnabled:       false,
+      futuresEnabled:       quoteSymbol === "USDT" && FUTURES_SYMBOLS.has(baseSymbol),
       lastPrice:            "0",
       volume24h:            "0",
       quoteVolume24h:       "0",
@@ -237,6 +244,7 @@ async function seedPairs() {
         baseCoinId:     sql`EXCLUDED.base_coin_id`,
         quoteCoinId:    sql`EXCLUDED.quote_coin_id`,
         tradingEnabled: sql`EXCLUDED.trading_enabled`,
+        futuresEnabled: sql`EXCLUDED.futures_enabled`,
         status:         sql`EXCLUDED.status`,
       },
     });

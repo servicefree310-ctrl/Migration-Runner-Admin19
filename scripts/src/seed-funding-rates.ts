@@ -8,8 +8,8 @@
  * Usage:
  *   DATABASE_URL="..." pnpm --filter @workspace/scripts run seed:funding-rates
  */
-import { db, pairsTable, fundingRatesTable } from "@workspace/db";
-import { eq, sql } from "drizzle-orm";
+import { db, pairsTable, fundingRatesTable, coinsTable } from "@workspace/db";
+import { eq } from "drizzle-orm";
 
 // Typical 8-hour funding rates (annualised: rate * 3 * 365)
 const BASE_RATES: Record<string, number> = {
@@ -33,9 +33,9 @@ async function main() {
   // Get all futures-enabled pairs
   const pairs = await db.select({
     id: pairsTable.id,
-    baseSymbol: sql<string>`base_coin.symbol`,
+    baseSymbol: coinsTable.symbol,
   }).from(pairsTable)
-    .leftJoin(sql`coins base_coin ON base_coin.id = ${pairsTable.baseCoinId}`)
+    .leftJoin(coinsTable, eq(coinsTable.id, pairsTable.baseCoinId))
     .where(eq(pairsTable.futuresEnabled, true));
 
   if (pairs.length === 0) {
