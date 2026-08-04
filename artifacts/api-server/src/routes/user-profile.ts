@@ -22,7 +22,7 @@ const ProfilePatchBody = z.object({
   country: z.string().trim().max(60).optional(),
   language: z.string().trim().max(10).optional(),
   timezone: z.string().trim().max(60).optional(),
-  socialLinks: z.record(z.string()).optional(),
+  socialLinks: z.record(z.string(), z.string()).optional(),
 });
 
 // GET /profile

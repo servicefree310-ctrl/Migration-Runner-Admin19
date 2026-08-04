@@ -16,7 +16,7 @@ const PreferencesPatchBody = z.object({
   theme: z.enum(["dark", "light", "system"]).optional(),
   currency: z.string().trim().max(10).optional(),
   language: z.string().trim().max(10).optional(),
-  notifSettings: z.record(z.unknown()).optional(),
+  notifSettings: z.record(z.string(), z.unknown()).optional(),
   biometricEnabled: z.boolean().optional(),
   pinEnabled: z.boolean().optional(),
   hideBalances: z.boolean().optional(),

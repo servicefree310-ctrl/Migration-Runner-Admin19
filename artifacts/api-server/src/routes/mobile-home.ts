@@ -35,13 +35,14 @@ router.get("/mobile/home", requireAuth, async (req, res): Promise<void> => {
     db.select().from(userOnboardingTable).where(eq(userOnboardingTable.userId, userId)).then(r => r[0] ?? null),
     db.select().from(userNotificationsTable)
       .where(eq(userNotificationsTable.userId, userId))
-      .then(rows => rows.filter(r => !r.read).length),
+      .then(rows => rows.filter(r => !r.readAt).length),
   ]);
 
   // Market data from Redis cache (fast)
   let marketData: Record<string, unknown> = {};
   try {
     const redis = await getRedis();
+    if (!redis) throw new Error("redis not ready");
     const tickerRaw = await redis.get("tickers:all");
     if (tickerRaw) {
       const tickers = JSON.parse(tickerRaw);
@@ -68,6 +69,7 @@ router.get("/mobile/market-overview", async (_req, res): Promise<void> => {
   let tickers: unknown[] = [];
   try {
     const redis = await getRedis();
+    if (!redis) throw new Error("redis not ready");
     const raw = await redis.get("tickers:all");
     if (raw) tickers = JSON.parse(raw);
   } catch { /* non-critical */ }

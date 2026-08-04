@@ -229,7 +229,7 @@ router.get("/admin/copy/traders", adminOnly, async (req, res): Promise<void> => 
                             desc(traderProfilesTable.aumUsd);
 
   const conditions = [];
-  if (statusFilter) conditions.push(eq(traderProfilesTable.status, statusFilter as any));
+  if (statusFilter) conditions.push(eq(traderProfilesTable.isActive, statusFilter === "active"));
   if (verifiedFilter !== null) conditions.push(eq(traderProfilesTable.isVerified, verifiedFilter));
 
   const rows = await db.select({

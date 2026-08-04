@@ -967,9 +967,24 @@ r.delete("/futures/order/:id", bicryptoAuth, async (req: any, res: Response): Pr
 // ── GET /futures/position ─────────────────────────────────────────────
 // Supports ?status=closed for position history view.
 // Alias: /futures/positions (plural) → same handler as /futures/position
-r.get("/futures/positions", bicryptoAuth, (req: any, res: Response, next) => {
+r.get("/futures/positions", bicryptoAuth, async (req: any, res: Response): Promise<void> => {
+  // Alias: delegate to the same logic as /futures/position
   req.url = "/futures/position";
-  r.handle(req, res, next);
+  const u = req.bcUser;
+  const currency = String(req.query.currency || "");
+  const pairSym = String(req.query.pair || "");
+  const statusFilter = String(req.query.status || "open").toLowerCase();
+  const isClosed = statusFilter === "closed";
+  const conditions: any[] = [eq(futuresPositionsTable.userId, u.id)];
+  if (isClosed) conditions.push(eq(futuresPositionsTable.status, "closed"));
+  else conditions.push(eq(futuresPositionsTable.status, "open"));
+  if (currency) conditions.push(sql`lower(${futuresPositionsTable.side}) = ${currency.toLowerCase()}`);
+  if (pairSym) {
+    const [pair] = await db.select({ id: pairsTable.id }).from(pairsTable).where(eq(pairsTable.symbol, pairSym)).limit(1);
+    if (pair) conditions.push(eq(futuresPositionsTable.pairId, pair.id));
+  }
+  const rows = await db.select().from(futuresPositionsTable).where(and(...conditions)).orderBy(desc(futuresPositionsTable.openedAt));
+  res.json({ positions: rows });
 });
 
 r.get("/futures/position", bicryptoAuth, async (req: any, res: Response): Promise<void> => {

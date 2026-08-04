@@ -146,9 +146,7 @@ router.post("/auth/biometric/verify", async (req, res): Promise<void> => {
   // Update last active
   await db.update(deviceSessionsTable).set({ lastActiveAt: new Date() }).where(eq(deviceSessionsTable.id, device.id));
 
-  const ip = req.ip ?? "";
-  const ua = req.headers["user-agent"] ?? "";
-  const token = await createSession(device.userId, ip, ua);
+  const token = await createSession(device.userId, req);
   const secure = req.secure || req.headers["x-forwarded-proto"] === "https";
   res.cookie(SESSION_COOKIE, token, {
     httpOnly: true, secure, sameSite: secure ? "none" : "lax", maxAge: 30 * 24 * 60 * 60 * 1000,
@@ -197,9 +195,7 @@ router.post("/auth/pin/verify", async (req, res): Promise<void> => {
   if (!ok) { res.status(401).json({ error: "Incorrect PIN" }); return; }
 
   await db.update(deviceSessionsTable).set({ lastActiveAt: new Date() }).where(eq(deviceSessionsTable.id, device.id));
-  const ip = req.ip ?? "";
-  const ua = req.headers["user-agent"] ?? "";
-  const token = await createSession(device.userId, ip, ua);
+  const token = await createSession(device.userId, req);
   const secure = req.secure || req.headers["x-forwarded-proto"] === "https";
   res.cookie(SESSION_COOKIE, token, {
     httpOnly: true, secure, sameSite: secure ? "none" : "lax", maxAge: 30 * 24 * 60 * 60 * 1000,
