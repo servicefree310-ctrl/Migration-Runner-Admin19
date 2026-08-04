@@ -110,6 +110,13 @@ DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:funding-r
   && ok "Funding rates seeded — see /tmp/zbx_seed_funding.log" \
   || { warn "Funding rates seed had issues — check /tmp/zbx_seed_funding.log"; cat /tmp/zbx_seed_funding.log | tail -5; }
 
+# ── Step 10: Copy trading trade history ──────────────────────────────────────
+step "10/10  Copy trading trade history (2 years)"
+DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:copy-history \
+  > /tmp/zbx_seed_copy_history.log 2>&1 \
+  && ok "Copy trading history seeded — see /tmp/zbx_seed_copy_history.log" \
+  || { warn "Copy trading history seed had issues — check /tmp/zbx_seed_copy_history.log"; cat /tmp/zbx_seed_copy_history.log | tail -5; }
+
 echo -e "${G}  ══════════════════════════════════════════${NC}"
 echo -e "${G}  ✦  Full seed complete!${NC}"
 echo -e "${G}  ══════════════════════════════════════════${NC}"

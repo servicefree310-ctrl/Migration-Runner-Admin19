@@ -15,7 +15,8 @@
     "seed:copy-trading": "tsx ./src/seed-copy-trading.ts",
     "seed:fees": "tsx ./src/seed-fee-config.ts",
     "seed:funding-rates": "tsx ./src/seed-funding-rates.ts",
-    "seed:all": "tsx ./src/seed-admin.ts && tsx ./src/seed-bots.ts && tsx ./src/seed-ai-plans.ts && tsx ./src/seed-earn-plans.ts && tsx ./src/seed-kyc-settings.ts && tsx ./src/seed-fee-config.ts && tsx ./src/seed-copy-trading.ts",
+    "seed:copy-history": "tsx ./src/seed-copy-trading-history.ts",
+    "seed:all": "tsx ./src/seed-admin.ts && tsx ./src/seed-bots.ts && tsx ./src/seed-ai-plans.ts && tsx ./src/seed-earn-plans.ts && tsx ./src/seed-kyc-settings.ts && tsx ./src/seed-fee-config.ts && tsx ./src/seed-copy-trading.ts && tsx ./src/seed-copy-trading-history.ts",
     "check:users": "tsx ./src/check-users.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

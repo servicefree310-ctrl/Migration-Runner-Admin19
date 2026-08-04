@@ -13,8 +13,8 @@
  *   POST  /copy/relations/:id/stop     — stop following
  */
 import { Router, type IRouter } from "express";
-import { db, traderProfilesTable, copyRelationsTable, usersTable } from "@workspace/db";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { db, traderProfilesTable, copyRelationsTable, usersTable, copyTradeHistoryTable } from "@workspace/db";
+import { and, asc, between, desc, eq, gte, lte, sql } from "drizzle-orm";
 import { requireAuth, requireRole } from "../middlewares/auth";
 
 const router: IRouter = Router();
@@ -371,6 +371,82 @@ router.post("/admin/copy/relations/:id/force-stop", adminOnly, async (req, res):
     aumUsd: sql`GREATEST(0, ${traderProfilesTable.aumUsd} - ${rel.allocationUsd})`,
   }).where(eq(traderProfilesTable.id, rel.traderId));
   res.json({ relation: row });
+});
+
+// GET /admin/copy/history — per-trade history with filters
+router.get("/admin/copy/history", adminOnly, async (req, res): Promise<void> => {
+  const page       = Math.max(1, Number(req.query.page ?? 1));
+  const limit      = Math.min(200, Math.max(1, Number(req.query.limit ?? 50)));
+  const offset     = (page - 1) * limit;
+  const traderId   = req.query.traderId ? Number(req.query.traderId) : null;
+  const pair       = typeof req.query.pair === "string" && req.query.pair ? req.query.pair.toUpperCase() : null;
+  const side       = typeof req.query.side === "string" && req.query.side !== "all" ? req.query.side : null;
+  const outcome    = typeof req.query.outcome === "string" && req.query.outcome !== "all" ? req.query.outcome : null;
+  const tradeType  = typeof req.query.tradeType === "string" && req.query.tradeType !== "all" ? req.query.tradeType : null;
+  const dateFrom   = req.query.dateFrom ? new Date(String(req.query.dateFrom)) : null;
+  const dateTo     = req.query.dateTo   ? new Date(String(req.query.dateTo))   : null;
+  const sortDir    = req.query.sort === "asc" ? "asc" : "desc";
+
+  const conds: ReturnType<typeof eq>[] = [];
+  if (traderId)  conds.push(eq(copyTradeHistoryTable.traderId, traderId));
+  if (pair)      conds.push(sql`${copyTradeHistoryTable.pair} = ${pair}`);
+  if (side)      conds.push(sql`${copyTradeHistoryTable.side} = ${side}`);
+  if (outcome)   conds.push(sql`${copyTradeHistoryTable.outcome} = ${outcome}`);
+  if (tradeType) conds.push(sql`${copyTradeHistoryTable.tradeType} = ${tradeType}`);
+  if (dateFrom)  conds.push(gte(copyTradeHistoryTable.closedAt, dateFrom));
+  if (dateTo)    conds.push(lte(copyTradeHistoryTable.closedAt, dateTo));
+
+  const where = conds.length ? and(...conds) : undefined;
+  const orderBy = sortDir === "asc"
+    ? asc(copyTradeHistoryTable.closedAt)
+    : desc(copyTradeHistoryTable.closedAt);
+
+  const rows = await db.select({
+    history: copyTradeHistoryTable,
+    traderName: traderProfilesTable.displayName,
+  }).from(copyTradeHistoryTable)
+    .leftJoin(traderProfilesTable, eq(traderProfilesTable.id, copyTradeHistoryTable.traderId))
+    .where(where)
+    .orderBy(orderBy)
+    .limit(limit + 1)
+    .offset(offset);
+
+  // Aggregate summary for current filters
+  const [summary] = await db.select({
+    totalTrades: sql<number>`count(*)::int`,
+    wins:        sql<number>`count(*) filter (where ${copyTradeHistoryTable.outcome} = 'win')::int`,
+    losses:      sql<number>`count(*) filter (where ${copyTradeHistoryTable.outcome} = 'loss')::int`,
+    totalPnl:    sql<string>`coalesce(sum(${copyTradeHistoryTable.pnlUsd}), 0)::text`,
+    totalFees:   sql<string>`coalesce(sum(${copyTradeHistoryTable.feeUsd}), 0)::text`,
+    avgPnlPct:   sql<string>`coalesce(avg(${copyTradeHistoryTable.pnlPct}), 0)::text`,
+  }).from(copyTradeHistoryTable).where(where);
+
+  const hasMore = rows.length > limit;
+  res.json({ items: rows.slice(0, limit), hasMore, page, summary });
+});
+
+// GET /admin/copy/history/chart — daily PnL timeseries for charting
+router.get("/admin/copy/history/chart", adminOnly, async (req, res): Promise<void> => {
+  const traderId = req.query.traderId ? Number(req.query.traderId) : null;
+  const days     = Math.min(730, Math.max(7, Number(req.query.days ?? 365)));
+  const since    = new Date(Date.now() - days * 86400000);
+
+  const conds = [gte(copyTradeHistoryTable.closedAt, since)];
+  if (traderId) conds.push(eq(copyTradeHistoryTable.traderId, traderId));
+
+  const rows = await db.select({
+    day:        sql<string>`date_trunc('day', ${copyTradeHistoryTable.closedAt})::text`,
+    traderName: traderProfilesTable.displayName,
+    pnl:        sql<string>`sum(${copyTradeHistoryTable.pnlUsd})::text`,
+    trades:     sql<number>`count(*)::int`,
+    wins:       sql<number>`count(*) filter (where ${copyTradeHistoryTable.outcome} = 'win')::int`,
+  }).from(copyTradeHistoryTable)
+    .leftJoin(traderProfilesTable, eq(traderProfilesTable.id, copyTradeHistoryTable.traderId))
+    .where(and(...conds))
+    .groupBy(sql`date_trunc('day', ${copyTradeHistoryTable.closedAt})`, traderProfilesTable.displayName)
+    .orderBy(asc(sql`date_trunc('day', ${copyTradeHistoryTable.closedAt})`));
+
+  res.json({ items: rows });
 });
 
 // GET /admin/copy/stats — aggregate stats dashboard

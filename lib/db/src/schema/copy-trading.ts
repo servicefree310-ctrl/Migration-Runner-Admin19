@@ -49,3 +49,27 @@ export const copyRelationsTable = pgTable("copy_relations", {
   byTraderStatus: index("copy_rel_trader_status_idx").on(t.traderId, t.status),
 }));
 export type CopyRelation = typeof copyRelationsTable.$inferSelect;
+
+// Copy trade history — per-trade records for each master trader
+export const copyTradeHistoryTable = pgTable("copy_trade_history", {
+  id:          serial("id").primaryKey(),
+  traderId:    integer("trader_id").notNull(),          // traderProfilesTable.id
+  pair:        varchar("pair", { length: 30 }).notNull(),
+  side:        varchar("side", { length: 4 }).notNull(),  // 'buy' | 'sell'
+  tradeType:   varchar("trade_type", { length: 10 }).notNull().default("spot"), // 'spot' | 'futures'
+  leverage:    numeric("leverage", { precision: 6, scale: 2 }).notNull().default("1"),
+  entryPrice:  numeric("entry_price", { precision: 28, scale: 8 }).notNull(),
+  exitPrice:   numeric("exit_price",  { precision: 28, scale: 8 }).notNull(),
+  qty:         numeric("qty",         { precision: 28, scale: 8 }).notNull(),
+  pnlUsd:      numeric("pnl_usd",     { precision: 28, scale: 8 }).notNull(),
+  pnlPct:      numeric("pnl_pct",     { precision: 12, scale: 4 }).notNull(),
+  feeUsd:      numeric("fee_usd",     { precision: 28, scale: 8 }).notNull().default("0"),
+  outcome:     varchar("outcome", { length: 4 }).notNull(), // 'win' | 'loss'
+  openedAt:    timestamp("opened_at",  { withTimezone: true }).notNull(),
+  closedAt:    timestamp("closed_at",  { withTimezone: true }).notNull(),
+}, (t) => ({
+  byTrader:    index("cth_trader_idx").on(t.traderId),
+  byTraderDate: index("cth_trader_date_idx").on(t.traderId, t.closedAt),
+  byPair:      index("cth_pair_idx").on(t.pair),
+}));
+export type CopyTradeHistory = typeof copyTradeHistoryTable.$inferSelect;

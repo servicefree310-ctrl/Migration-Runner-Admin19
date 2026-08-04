@@ -4,7 +4,8 @@ import {
   Crown, Users, DollarSign, TrendingUp, ShieldCheck, ShieldOff,
   Power, PowerOff, Loader2, RefreshCw, BadgeCheck, Search,
   BarChart2, Trophy, Activity, Settings, Percent,
-  AlertTriangle, ArrowRight, Edit2, Wallet
+  AlertTriangle, ArrowRight, Edit2, Wallet, History,
+  TrendingDown, Filter, ChevronUp, ChevronDown,
 } from "lucide-react";
 import { get, patch, post } from "@/lib/api";
 import { PageHeader } from "@/components/premium/PageHeader";
@@ -110,6 +111,7 @@ export default function CopyTradingAdminPage() {
           <TabsTrigger value="overview" className={tabTriggerClass}>Overview</TabsTrigger>
           <TabsTrigger value="traders" className={tabTriggerClass}>Traders</TabsTrigger>
           <TabsTrigger value="relations" className={tabTriggerClass}>Relations</TabsTrigger>
+          <TabsTrigger value="history" className={tabTriggerClass}>Trade History</TabsTrigger>
           <TabsTrigger value="settings" className={tabTriggerClass}>Settings</TabsTrigger>
         </TabsList>
 
@@ -121,6 +123,9 @@ export default function CopyTradingAdminPage() {
         </TabsContent>
         <TabsContent value="relations" className="mt-0 outline-none">
           <RelationsTab />
+        </TabsContent>
+        <TabsContent value="history" className="mt-0 outline-none">
+          <HistoryTab />
         </TabsContent>
         <TabsContent value="settings" className="mt-0 outline-none">
           <SettingsTab />
@@ -553,6 +558,294 @@ function RelationsTab() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+// ─── History Tab ────────────────────────────────────────────────────────────
+
+type HistoryRow = {
+  history: {
+    id: number; traderId: number; pair: string; side: string; tradeType: string;
+    leverage: string; entryPrice: string; exitPrice: string; qty: string;
+    pnlUsd: string; pnlPct: string; feeUsd: string; outcome: string;
+    openedAt: string; closedAt: string;
+  };
+  traderName: string | null;
+};
+
+type HistorySummary = {
+  totalTrades: number; wins: number; losses: number;
+  totalPnl: string; totalFees: string; avgPnlPct: string;
+};
+
+function HistoryTab() {
+  const [traderId, setTraderId]   = useState("");
+  const [pair,     setPair]       = useState("");
+  const [side,     setSide]       = useState("all");
+  const [outcome,  setOutcome]    = useState("all");
+  const [tradeType,setTradeType]  = useState("all");
+  const [dateFrom, setDateFrom]   = useState("");
+  const [dateTo,   setDateTo]     = useState("");
+  const [page,     setPage]       = useState(1);
+  const [pageSize, setPageSize]   = useState<PageSizeOption>(50);
+
+  const dTrader   = useDebounce(traderId, 400);
+  const dPair     = useDebounce(pair, 400);
+
+  const params = new URLSearchParams({
+    page: String(page), limit: String(pageSize),
+    ...(dTrader    ? { traderId: dTrader }   : {}),
+    ...(dPair      ? { pair: dPair }         : {}),
+    ...(side !== "all"      ? { side }       : {}),
+    ...(outcome !== "all"   ? { outcome }    : {}),
+    ...(tradeType !== "all" ? { tradeType }  : {}),
+    ...(dateFrom   ? { dateFrom }            : {}),
+    ...(dateTo     ? { dateTo }              : {}),
+  });
+
+  const { data, isLoading } = useQuery<{
+    items: HistoryRow[]; hasMore: boolean; page: number;
+    summary: HistorySummary;
+  }>({
+    queryKey: ["/admin/copy/history", params.toString()],
+    queryFn: () => get(`/admin/copy/history?${params}`),
+    keepPreviousData: true,
+  } as any);
+
+  // Chart data — last 365 days per trader
+  const chartQ = useQuery<{ items: { day: string; traderName: string; pnl: string; trades: number }[] }>({
+    queryKey: ["/admin/copy/history/chart", dTrader],
+    queryFn: () => get(`/admin/copy/history/chart?days=365${dTrader ? `&traderId=${dTrader}` : ""}`),
+  });
+
+  const items   = data?.items ?? [];
+  const summary = data?.summary;
+  const total   = page * pageSize + (data?.hasMore ? 1 : 0);
+
+  // Build cumulative PnL series per trader for a sparkline-style table
+  const chartRows = chartQ.data?.items ?? [];
+  const traderNames = [...new Set(chartRows.map(r => r.traderName ?? "Unknown"))];
+
+  const cumByTrader: Record<string, number> = {};
+  const dailyByTrader: Record<string, { day: string; cum: number }[]> = {};
+  for (const r of chartRows) {
+    const name = r.traderName ?? "Unknown";
+    if (!cumByTrader[name]) { cumByTrader[name] = 0; dailyByTrader[name] = []; }
+    cumByTrader[name] += Number(r.pnl);
+    dailyByTrader[name].push({ day: r.day, cum: cumByTrader[name] });
+  }
+
+  const resetFilters = () => {
+    setTraderId(""); setPair(""); setSide("all");
+    setOutcome("all"); setTradeType("all");
+    setDateFrom(""); setDateTo(""); setPage(1);
+  };
+
+  return (
+    <div className="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-500">
+
+      {/* Summary cards */}
+      {summary && (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          {[
+            { label: "Total Trades", value: summary.totalTrades.toLocaleString(), color: "" },
+            { label: "Wins",  value: summary.wins.toLocaleString(),   color: "text-emerald-400" },
+            { label: "Losses",value: summary.losses.toLocaleString(), color: "text-rose-400" },
+            { label: "Win Rate",
+              value: summary.totalTrades
+                ? `${((summary.wins / summary.totalTrades) * 100).toFixed(1)}%`
+                : "—",
+              color: "" },
+            { label: "Total PnL (USDT)",
+              value: `${Number(summary.totalPnl) >= 0 ? "+" : ""}${Number(summary.totalPnl).toLocaleString("en-US", { maximumFractionDigits: 2 })}`,
+              color: Number(summary.totalPnl) >= 0 ? "text-emerald-400" : "text-rose-400" },
+            { label: "Avg PnL %",
+              value: `${Number(summary.avgPnlPct) >= 0 ? "+" : ""}${Number(summary.avgPnlPct).toFixed(2)}%`,
+              color: Number(summary.avgPnlPct) >= 0 ? "text-emerald-400" : "text-rose-400" },
+          ].map((s) => (
+            <div key={s.label} className="rounded-xl border border-border bg-card/50 px-4 py-3">
+              <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">{s.label}</div>
+              <div className={`text-base font-semibold tabular-nums ${s.color}`}>{s.value}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Cumulative PnL by trader (last 365 days) */}
+      {traderNames.length > 0 && (
+        <SectionCard title="Cumulative PnL by Trader — Last 365 Days" icon={TrendingUp}>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border/50 text-xs text-muted-foreground">
+                  <th className="text-left pb-2 font-medium">Trader</th>
+                  <th className="text-right pb-2 font-medium">Cumulative PnL (USDT)</th>
+                  <th className="text-right pb-2 font-medium">Total Trades</th>
+                </tr>
+              </thead>
+              <tbody>
+                {traderNames.map(name => {
+                  const cum   = cumByTrader[name] ?? 0;
+                  const days  = dailyByTrader[name] ?? [];
+                  const trades = chartRows.filter(r => r.traderName === name).reduce((a, r) => a + r.trades, 0);
+                  const maxAbs = Math.max(1, ...Object.values(cumByTrader).map(Math.abs));
+                  const barW   = Math.min(100, (Math.abs(cum) / maxAbs) * 100);
+                  return (
+                    <tr key={name} className="border-b border-border/30 last:border-0">
+                      <td className="py-3 font-medium text-foreground">{name}</td>
+                      <td className="py-3 text-right">
+                        <div className="flex items-center justify-end gap-3">
+                          <div className="h-1.5 w-28 bg-muted/40 rounded overflow-hidden">
+                            <div className={`h-full rounded ${cum >= 0 ? "bg-emerald-400" : "bg-rose-400"}`} style={{ width: `${barW}%` }} />
+                          </div>
+                          <span className={`tabular-nums text-xs font-medium w-24 text-right ${cum >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                            {cum >= 0 ? "+" : ""}{cum.toLocaleString("en-US", { maximumFractionDigits: 2 })}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-3 text-right tabular-nums text-xs text-muted-foreground">{trades.toLocaleString()}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </SectionCard>
+      )}
+
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative w-[160px]">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input placeholder="Trader ID…" value={traderId} onChange={e => { setTraderId(e.target.value); setPage(1); }} className="pl-9 h-9 text-sm" />
+        </div>
+        <div className="relative w-[140px]">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input placeholder="Pair (e.g. BTC)…" value={pair} onChange={e => { setPair(e.target.value); setPage(1); }} className="pl-9 h-9 text-sm" />
+        </div>
+        <Select value={side} onValueChange={v => { setSide(v); setPage(1); }}>
+          <SelectTrigger className="w-[110px] h-9 text-sm"><SelectValue placeholder="Side" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Sides</SelectItem>
+            <SelectItem value="buy">Buy</SelectItem>
+            <SelectItem value="sell">Sell</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={outcome} onValueChange={v => { setOutcome(v); setPage(1); }}>
+          <SelectTrigger className="w-[120px] h-9 text-sm"><SelectValue placeholder="Outcome" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Outcomes</SelectItem>
+            <SelectItem value="win">Win</SelectItem>
+            <SelectItem value="loss">Loss</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={tradeType} onValueChange={v => { setTradeType(v); setPage(1); }}>
+          <SelectTrigger className="w-[120px] h-9 text-sm"><SelectValue placeholder="Type" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Types</SelectItem>
+            <SelectItem value="spot">Spot</SelectItem>
+            <SelectItem value="futures">Futures</SelectItem>
+          </SelectContent>
+        </Select>
+        <Input type="date" value={dateFrom} onChange={e => { setDateFrom(e.target.value); setPage(1); }} className="h-9 text-sm w-[150px]" />
+        <span className="text-muted-foreground text-xs">to</span>
+        <Input type="date" value={dateTo} onChange={e => { setDateTo(e.target.value); setPage(1); }} className="h-9 text-sm w-[150px]" />
+        <Button variant="ghost" size="sm" className="h-9 text-xs text-muted-foreground" onClick={resetFilters}>
+          Clear Filters
+        </Button>
+      </div>
+
+      {/* Table */}
+      <div className="rounded-xl border border-border overflow-hidden bg-card/50">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-muted/30 border-b border-border text-xs text-muted-foreground whitespace-nowrap">
+              <tr>
+                <th className="text-left px-4 py-3 font-medium">Closed</th>
+                <th className="text-left px-4 py-3 font-medium">Trader</th>
+                <th className="text-left px-4 py-3 font-medium">Pair</th>
+                <th className="text-center px-4 py-3 font-medium">Side</th>
+                <th className="text-center px-4 py-3 font-medium">Type</th>
+                <th className="text-right px-4 py-3 font-medium">Leverage</th>
+                <th className="text-right px-4 py-3 font-medium">Entry</th>
+                <th className="text-right px-4 py-3 font-medium">Exit</th>
+                <th className="text-right px-4 py-3 font-medium">Qty</th>
+                <th className="text-right px-4 py-3 font-medium">PnL (USDT)</th>
+                <th className="text-right px-4 py-3 font-medium">PnL %</th>
+                <th className="text-right px-4 py-3 font-medium">Fee</th>
+                <th className="text-center px-4 py-3 font-medium">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {isLoading ? (
+                Array.from({ length: 8 }).map((_, i) => (
+                  <tr key={i} className="border-b border-border/50">
+                    <td colSpan={13} className="px-4 py-3">
+                      <div className="h-4 bg-muted/40 rounded animate-pulse w-full" />
+                    </td>
+                  </tr>
+                ))
+              ) : items.length === 0 ? (
+                <tr><td colSpan={13} className="px-4 py-12 text-center text-muted-foreground">No trade history found for these filters.</td></tr>
+              ) : items.map((row) => {
+                const h    = row.history;
+                const pnl  = Number(h.pnlUsd);
+                const pct  = Number(h.pnlPct);
+                const isWin = h.outcome === "win";
+                const entryN = Number(h.entryPrice);
+                const exitN  = Number(h.exitPrice);
+                const fmt = (n: number) =>
+                  n >= 1000  ? n.toLocaleString("en-US", { maximumFractionDigits: 2 })
+                  : n >= 1   ? n.toFixed(4)
+                  : n.toFixed(8);
+                return (
+                  <tr key={h.id} className="border-b border-border/40 hover:bg-muted/20 transition-colors">
+                    <td className="px-4 py-2 text-xs text-muted-foreground whitespace-nowrap">
+                      {new Date(h.closedAt).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}
+                    </td>
+                    <td className="px-4 py-2 text-xs font-medium max-w-[100px] truncate">{row.traderName ?? "—"}</td>
+                    <td className="px-4 py-2 font-mono text-xs font-medium">{h.pair}</td>
+                    <td className="px-4 py-2 text-center">
+                      <Badge variant="outline" className={`text-[10px] uppercase tracking-wider ${h.side === "buy" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-rose-500/10 text-rose-400 border-rose-500/20"}`}>
+                        {h.side}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-2 text-center">
+                      <Badge variant="outline" className={`text-[10px] uppercase tracking-wider ${h.tradeType === "futures" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" : "bg-blue-500/10 text-blue-400 border-blue-500/20"}`}>
+                        {h.tradeType}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-2 text-right tabular-nums text-xs">{Number(h.leverage)}x</td>
+                    <td className="px-4 py-2 text-right tabular-nums text-xs font-mono">{fmt(entryN)}</td>
+                    <td className="px-4 py-2 text-right tabular-nums text-xs font-mono">{fmt(exitN)}</td>
+                    <td className="px-4 py-2 text-right tabular-nums text-xs">{Number(h.qty).toFixed(4)}</td>
+                    <td className="px-4 py-2 text-right tabular-nums text-xs">
+                      <span className={pnl >= 0 ? "text-emerald-400" : "text-rose-400"}>
+                        {pnl >= 0 ? "+" : ""}{pnl.toLocaleString("en-US", { maximumFractionDigits: 2 })}
+                      </span>
+                    </td>
+                    <td className="px-4 py-2 text-right tabular-nums text-xs">
+                      <span className={pct >= 0 ? "text-emerald-400" : "text-rose-400"}>
+                        {pct >= 0 ? "+" : ""}{pct.toFixed(2)}%
+                      </span>
+                    </td>
+                    <td className="px-4 py-2 text-right tabular-nums text-xs text-muted-foreground">
+                      {Number(h.feeUsd).toFixed(2)}
+                    </td>
+                    <td className="px-4 py-2 text-center">
+                      <Badge variant="outline" className={`text-[10px] uppercase tracking-wider ${isWin ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-rose-500/10 text-rose-400 border-rose-500/20"}`}>
+                        {isWin ? "WIN" : "LOSS"}
+                      </Badge>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <PaginationBar page={page} pageSize={pageSize} total={total} onPage={setPage} onPageSize={setPageSize} label="trades" />
+      </div>
     </div>
   );
 }
