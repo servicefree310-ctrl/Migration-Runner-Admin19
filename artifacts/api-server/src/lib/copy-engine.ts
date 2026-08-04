@@ -1,45 +1,50 @@
 /**
- * Copy Trading Engine
+ * Copy Trading Engine  (v2 — matching-engine integrated)
  *
  * Triggered (fire-and-forget) whenever a master trader's spot order fills.
- * For each active follower:
- *   1. Scale the qty proportionally to their allocation + copyRatio
- *   2. Cap by maxRiskPerTradePct
- *   3. Check wallet balance
- *   4. Execute: debit/credit wallets, insert order + trade record
- *   5. Update copy_relations stats (totalCopiedTrades)
- *   6. Update master trader profile (totalTrades)
+ * For each active follower the engine:
+ *   1. Scales qty proportionally to the follower's allocation + copyRatio
+ *   2. Caps qty by maxRiskPerTradePct
+ *   3. Places a REAL market order through placeSpotOrder() — same matching
+ *      engine, same TDS / GST / fee rules, same ledger entries, same referral
+ *      commissions as any spot order placed manually by the user.
+ *   4. Updates copy_relations stats (totalCopiedTrades)
+ *   5. Updates master trader profile (totalTrades)
+ *
+ * Using orderPlacer (a lightweight registry in lib/order-placer.ts) rather
+ * than importing placeSpotOrder directly breaks the circular import cycle:
+ *   routes/orders.ts  →  copy-engine.ts  →  routes/orders.ts  (cycle!)
+ * The registry is populated by routes/orders.ts at module-load time, before
+ * any trade can arrive, so it is always available at runtime.
  */
-import { randomUUID } from "node:crypto";
+
 import {
   db,
   traderProfilesTable,
   copyRelationsTable,
-  walletsTable,
-  ordersTable,
-  tradesTable,
+  usersTable,
 } from "@workspace/db";
 import { and, eq, sql } from "drizzle-orm";
 import { logger } from "./logger";
+import { orderPlacer } from "./order-placer";
 
 export interface CopyFillEvent {
-  pairId: number;
-  side: "buy" | "sell";
-  filledQty: number;
-  price: number;
-  baseCoinId: number;
+  pairId:      number;
+  side:        "buy" | "sell";
+  filledQty:   number;
+  price:       number;
+  baseCoinId:  number;
   quoteCoinId: number;
 }
 
-const COPY_FEE_RATE = 0.001;       // 0.1% taker fee charged on copy trades
-const MIN_NOTIONAL_USDT = 5;       // Skip copy if notional < $5
-const MAX_FOLLOWERS_PER_CALL = 50; // Safety limit
+const MIN_NOTIONAL_USDT   = 5;   // Skip if notional < $5 to avoid dust trades
+const MAX_FOLLOWERS_PER_CALL = 50; // Safety cap — avoid fan-out blowup
 
 export async function triggerCopyTrades(
   masterUserId: number,
   fill: CopyFillEvent,
 ): Promise<void> {
-  // 1. Find active trader profile
+  // 1. Find active trader profile for this master
   const [profile] = await db
     .select()
     .from(traderProfilesTable)
@@ -51,9 +56,9 @@ export async function triggerCopyTrades(
     )
     .limit(1);
 
-  if (!profile) return; // caller is not a copy-trading master
+  if (!profile) return; // master has no copy-trading profile
 
-  // 2. Load active copy relations
+  // 2. Load active copy relations (followers)
   const relations = await db
     .select()
     .from(copyRelationsTable)
@@ -69,7 +74,7 @@ export async function triggerCopyTrades(
 
   const masterAum = Math.max(Number(profile.aumUsd) || 1, 1);
 
-  // 3. Copy for each follower (parallel, fail-safe)
+  // 3. Mirror the trade for every follower in parallel (fail-safe)
   const results = await Promise.allSettled(
     relations.map((rel) => executeCopyTrade(rel, fill, masterAum)),
   );
@@ -84,7 +89,7 @@ export async function triggerCopyTrades(
     }
   }
 
-  // 4. Update master stats
+  // 4. Bump master's total trade count once per trigger event
   if (successes > 0) {
     await db
       .update(traderProfilesTable)
@@ -93,12 +98,10 @@ export async function triggerCopyTrades(
         updatedAt: new Date(),
       })
       .where(eq(traderProfilesTable.id, profile.id));
-  }
 
-  if (successes > 0) {
     logger.info(
       { masterUserId, traderId: profile.id, successes, total: relations.length },
-      "copy-engine: trades mirrored",
+      "copy-engine: trades mirrored via matching engine",
     );
   }
 }
@@ -112,186 +115,79 @@ async function executeCopyTrade(
   const ratio   = Number(rel.copyRatio);
   const maxRisk = Number(rel.maxRiskPerTradePct);
 
-  // Scale qty: proportional to follower's share of master AUM × ratio
+  // Scale qty: follower's share of master AUM × copy ratio
   const scaleFactor = (alloc / masterAum) * ratio;
   let scaledQty = fill.filledQty * scaleFactor;
 
-  // Cap by max risk per trade
+  // Hard cap: never risk more than maxRiskPerTradePct of allocation per trade
   const maxNotional = alloc * (maxRisk / 100);
-  const capQty = maxNotional / fill.price;
-  scaledQty = Math.min(scaledQty, capQty);
+  scaledQty = Math.min(scaledQty, maxNotional / fill.price);
 
+  // Dust guard
   const notional = scaledQty * fill.price;
-  if (notional < MIN_NOTIONAL_USDT) return false; // too small
+  if (notional < MIN_NOTIONAL_USDT) return false;
 
-  // Round to 8 decimal places
+  // Normalise to 8 d.p.
   scaledQty = Math.round(scaledQty * 1e8) / 1e8;
   if (scaledQty <= 0) return false;
 
-  const fee = Math.round(notional * COPY_FEE_RATE * 1e8) / 1e8;
+  // Fetch follower's VIP tier so fee rates are calculated correctly
+  const [follower] = await db
+    .select({ vipTier: usersTable.vipTier })
+    .from(usersTable)
+    .where(eq(usersTable.id, rel.followerId))
+    .limit(1);
+
+  const vipTier = Number(follower?.vipTier ?? 0);
 
   try {
-    await db.transaction(async (tx) => {
-      if (fill.side === "buy") {
-        // Follower BUY: spend quote (USDT+fee), receive base
-        const cost = notional + fee;
-
-        const [qw] = await tx
-          .select()
-          .from(walletsTable)
-          .where(
-            and(
-              eq(walletsTable.userId, rel.followerId),
-              eq(walletsTable.coinId, fill.quoteCoinId),
-              eq(walletsTable.walletType, "spot"),
-            ),
-          )
-          .for("update")
-          .limit(1);
-
-        if (!qw || Number(qw.balance) < cost) {
-          throw new Error("insufficient_balance");
-        }
-
-        await tx
-          .update(walletsTable)
-          .set({ balance: sql`${walletsTable.balance} - ${cost}`, updatedAt: new Date() })
-          .where(eq(walletsTable.id, qw.id));
-
-        // Credit base wallet (upsert)
-        const [bw] = await tx
-          .select()
-          .from(walletsTable)
-          .where(
-            and(
-              eq(walletsTable.userId, rel.followerId),
-              eq(walletsTable.coinId, fill.baseCoinId),
-              eq(walletsTable.walletType, "spot"),
-            ),
-          )
-          .limit(1);
-
-        if (bw) {
-          await tx
-            .update(walletsTable)
-            .set({ balance: sql`${walletsTable.balance} + ${scaledQty}`, updatedAt: new Date() })
-            .where(eq(walletsTable.id, bw.id));
-        } else {
-          await tx.insert(walletsTable).values({
-            userId: rel.followerId,
-            coinId: fill.baseCoinId,
-            walletType: "spot",
-            balance: String(scaledQty),
-            locked: "0",
-          });
-        }
-      } else {
-        // Follower SELL: spend base, receive quote (USDT − fee)
-        const received = notional - fee;
-
-        const [bw] = await tx
-          .select()
-          .from(walletsTable)
-          .where(
-            and(
-              eq(walletsTable.userId, rel.followerId),
-              eq(walletsTable.coinId, fill.baseCoinId),
-              eq(walletsTable.walletType, "spot"),
-            ),
-          )
-          .for("update")
-          .limit(1);
-
-        if (!bw || Number(bw.balance) < scaledQty) {
-          throw new Error("insufficient_balance");
-        }
-
-        await tx
-          .update(walletsTable)
-          .set({ balance: sql`${walletsTable.balance} - ${scaledQty}`, updatedAt: new Date() })
-          .where(eq(walletsTable.id, bw.id));
-
-        // Credit quote wallet (upsert)
-        const [qw] = await tx
-          .select()
-          .from(walletsTable)
-          .where(
-            and(
-              eq(walletsTable.userId, rel.followerId),
-              eq(walletsTable.coinId, fill.quoteCoinId),
-              eq(walletsTable.walletType, "spot"),
-            ),
-          )
-          .limit(1);
-
-        if (qw) {
-          await tx
-            .update(walletsTable)
-            .set({ balance: sql`${walletsTable.balance} + ${received}`, updatedAt: new Date() })
-            .where(eq(walletsTable.id, qw.id));
-        } else {
-          await tx.insert(walletsTable).values({
-            userId: rel.followerId,
-            coinId: fill.quoteCoinId,
-            walletType: "spot",
-            balance: String(received),
-            locked: "0",
-          });
-        }
-      }
-
-      // Insert copy order record (isBot=1 keeps it out of user's main order history)
-      const [ord] = await tx
-        .insert(ordersTable)
-        .values({
-          uid: randomUUID(),
-          userId: rel.followerId,
-          pairId: fill.pairId,
-          side: fill.side,
-          type: "market",
-          price: String(fill.price),
-          qty: String(scaledQty),
-          filledQty: String(scaledQty),
-          avgPrice: String(fill.price),
-          fee: String(fee),
-          tds: "0",
-          status: "filled",
-          isBot: 1,
-        })
-        .returning({ id: ordersTable.id });
-
-      // Insert copy trade record (no uid — DB provides default)
-      await tx.insert(tradesTable).values({
-        userId: rel.followerId,
-        orderId: ord.id,
-        pairId: fill.pairId,
-        side: fill.side,
-        price: String(fill.price),
-        qty: String(scaledQty),
-        fee: String(fee),
-        tds: "0",
-        isTaker: 1,
-      });
-
-      // Increment copy count on the relation
-      await tx
-        .update(copyRelationsTable)
-        .set({
-          totalCopiedTrades: sql`${copyRelationsTable.totalCopiedTrades} + 1`,
-        })
-        .where(eq(copyRelationsTable.id, rel.id));
+    // Place a real market order through the spot matching engine.
+    //  • Locks follower's balance (same as a manual order)
+    //  • Matches against the live orderbook (bot liquidity + real resting orders)
+    //  • Applies TDS on sell side, trading fee, GST, referral commission — all
+    //    identically to a manually placed spot order
+    //  • isCopyTrade=true prevents triggerCopyTrades from being called again
+    //    inside placeSpotOrder (infinite-loop guard)
+    await orderPlacer.place({
+      userId:      rel.followerId,
+      vipTier,
+      pairId:      fill.pairId,
+      side:        fill.side,
+      type:        "market",
+      qty:         scaledQty,
+      isCopyTrade: true,
     });
+
+    // Increment the follower's copy trade counter on the relation
+    await db
+      .update(copyRelationsTable)
+      .set({ totalCopiedTrades: sql`${copyRelationsTable.totalCopiedTrades} + 1` })
+      .where(eq(copyRelationsTable.id, rel.id));
 
     return true;
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
-    if (msg.includes("insufficient_balance")) {
+
+    // Non-fatal errors — skip this follower silently
+    const isSkippable =
+      msg.includes("insufficient") ||
+      msg.includes("Insufficient") ||
+      msg.includes("Min qty") ||
+      msg.includes("too small") ||
+      msg.includes("Market price unavailable") ||
+      msg.includes("Trading disabled") ||
+      msg.includes("Trading not yet started") ||
+      msg.includes("Pair not found");
+
+    if (isSkippable) {
       logger.debug(
         { followerId: rel.followerId, msg },
-        "copy-engine: skip — insufficient balance",
+        "copy-engine: skip — order rejected",
       );
       return false;
     }
+
+    // Everything else bubbles up to be logged as an error by the caller
     throw err;
   }
 }

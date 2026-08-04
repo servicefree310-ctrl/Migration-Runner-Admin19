@@ -18,6 +18,10 @@ export const ordersTable = pgTable("orders", {
   status: text("status").notNull().default("open"),
   isBot: integer("is_bot").notNull().default(0),
   botId: integer("bot_id"),
+  // 1 = this order was placed automatically by the copy-trading engine on behalf
+  // of a follower. It goes through the real matching engine (same TDS / fees / GST
+  // rules as a manually placed spot order). Used to badge it in UI history.
+  isCopy: integer("is_copy").notNull().default(0),
   stopPrice: numeric("stop_price", { precision: 28, scale: 8 }),
   // OCO (One-Cancels-Other) bracket orders: SL + PL share the same ocoGroupId.
   // When either fills or is cancelled, the engine cancels the other automatically.

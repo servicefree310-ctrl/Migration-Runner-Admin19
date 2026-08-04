@@ -11,6 +11,7 @@ import { getInrRate } from "../lib/price-service";
 import { COMPANY_CIN, COMPANY_GST, COMPANY_PAN, COMPANY_ADDRESS } from "../lib/company";
 import { creditTradingFeeReferralChain } from "../lib/trading-fee-referral";
 import { triggerCopyTrades } from "../lib/copy-engine";
+import { orderPlacer } from "../lib/order-placer";
 import { logger } from "../lib/logger";
 
 // ─── Zod schemas ─────────────────────────────────────────────────────────
@@ -463,8 +464,13 @@ export async function placeSpotOrder(opts: {
   slPrice?: number;
   /** Take-Profit bracket price — places a limit order on the opposite side */
   tpPrice?: number;
+  /** When true this order was placed by the copy-trading engine on behalf of a
+   *  follower.  The matching engine applies the same TDS / fee / GST rules as
+   *  any spot order, but copy-trading is NOT re-triggered for copy orders to
+   *  prevent infinite loops.  The order row gets isCopy=1 so the UI can badge it. */
+  isCopyTrade?: boolean;
 }): Promise<{ order: any; matched: number }> {
-  const { userId, vipTier, pairId, side, type, qty, price, stopPrice, slPrice, tpPrice } = opts;
+  const { userId, vipTier, pairId, side, type, qty, price, stopPrice, slPrice, tpPrice, isCopyTrade } = opts;
   const ALL_TYPES = ["limit","market","ioc","fok","post_only","stop_limit","stop_market"];
   if (!pairId || !["buy","sell"].includes(side) || !ALL_TYPES.includes(type)) {
     const e: any = new Error("pairId, side(buy/sell), type required"); e.code = 400; throw e;
@@ -563,6 +569,7 @@ export async function placeSpotOrder(opts: {
         price: String(effPrice), qty: String(qtyNum),
         stopPrice: stopPrice != null ? String(stopPrice) : undefined,
         status: isStopType ? "pending_trigger" : "open",
+        isCopy: isCopyTrade ? 1 : 0,
       }).returning();
       return { order: o, pair, quoteWalletType };
     });
@@ -690,7 +697,8 @@ export async function placeSpotOrder(opts: {
   }
 
   // ── Copy trading (fire-and-forget) ──────────────────────────────────────
-  if (matchRes.trades > 0) {
+  // Skip for copy-trade orders themselves to prevent infinite loops.
+  if (matchRes.trades > 0 && !isCopyTrade) {
     const filledQty = Number(final.filledQty ?? 0);
     if (filledQty > 0 && pair.baseCoinId && pair.quoteCoinId) {
       triggerCopyTrades(userId, {
@@ -1135,6 +1143,11 @@ router.get("/trades/:symbol/recent", async (req, res): Promise<void> => {
   res.setHeader("X-Cache", "REDIS");
   res.json({ symbol, trades, ts: Date.now() });
 });
+
+// ── Register placeSpotOrder with the copy-trading engine ─────────────────
+// This must happen at module-load time (after placeSpotOrder is defined) to
+// break the orders.ts ↔ copy-engine.ts circular import cycle.
+orderPlacer.register((opts) => placeSpotOrder(opts as any));
 
 void coinsTable;
 export default router;
