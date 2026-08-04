@@ -186,7 +186,12 @@ async function scheduleNext(): Promise<void> {
 export function startAutoInvestEngine(): void {
   if (timer) return;
   logger.info("auto-invest-engine: starting");
-  void runTick().then(() => { void scheduleNext(); });
+  void runTick()
+    .then(() => { void scheduleNext(); })
+    .catch((err: unknown) => {
+      logger.warn({ err: (err as Error)?.message }, "auto-invest-engine: initial tick failed, scheduling retry");
+      void scheduleNext();
+    });
 }
 
 export function stopAutoInvestEngine(): void {
