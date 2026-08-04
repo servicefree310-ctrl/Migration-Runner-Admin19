@@ -51,12 +51,12 @@ ok "API server built → artifacts/api-server/dist/index.mjs"
 
 # ── 4. Build User Portal (Vite → static SPA) ─────────────────
 log "[4/7] Building user portal..."
-BASE_PATH=/user/ pnpm --filter @workspace/user-portal run build
+NODE_OPTIONS="--max-old-space-size=4096" BASE_PATH=/user/ pnpm --filter @workspace/user-portal run build
 ok "User portal built → artifacts/user-portal/dist/"
 
 # ── 5. Build Admin Panel (Vite → static SPA) ─────────────────
 log "[5/7] Building admin panel..."
-BASE_PATH=/admin/ pnpm --filter @workspace/admin run build
+NODE_OPTIONS="--max-old-space-size=4096" BASE_PATH=/admin/ pnpm --filter @workspace/admin run build
 ok "Admin panel built → artifacts/admin/dist/"
 
 # ── 6. Build Go service (order matching engine) ───────────────

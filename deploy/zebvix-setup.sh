@@ -387,14 +387,14 @@ ok "API server → artifacts/api-server/dist/"
 
 # ── User portal (Vite) ────────────────────────────────────────────
 info "Building user portal..."
-HOME=/root PORT=3000 BASE_PATH=/user/ \
+HOME=/root NODE_OPTIONS="--max-old-space-size=4096" PORT=3000 BASE_PATH=/user/ \
   pnpm --filter @workspace/user-portal run build > /tmp/zbx_portal.log 2>&1 \
   || { echo ""; tail -20 /tmp/zbx_portal.log; err "User portal build failed"; }
 ok "User portal → artifacts/user-portal/dist/public/"
 
 # ── Admin panel (Vite) ────────────────────────────────────────────
 info "Building admin panel..."
-HOME=/root PORT=3001 BASE_PATH=/admin/ \
+HOME=/root NODE_OPTIONS="--max-old-space-size=4096" PORT=3001 BASE_PATH=/admin/ \
   pnpm --filter @workspace/admin run build > /tmp/zbx_admin.log 2>&1 \
   || { echo ""; tail -20 /tmp/zbx_admin.log; err "Admin panel build failed"; }
 ok "Admin panel → artifacts/admin/dist/public/"
