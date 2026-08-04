@@ -7,3 +7,4 @@
 - [Bot engine wallet fix](bot-engine-wallet.md) — bot trades now debit/credit real user wallets; balance pre-flight on START.
 - [API v1 HMAC system](api-v1-hmac.md) — CSRF bypass needed in app.ts for X-ZBX-APIKEY+X-ZBX-SIGN headers on write endpoints.
 - [Mobile API tables and routes](mobile-api.md) — 5 DB tables + 6 route files added for iOS/Android app; bcryptjs not bcrypt.
+- [Trading gaps + seed files fix](trading-gaps-seed-fix.md) — DELETE /orders, /v1/futures alias, self-trade prevention fix, 3 new seed scripts, copy trading admin rebuilt.

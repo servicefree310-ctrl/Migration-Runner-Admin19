@@ -82,6 +82,7 @@ const USER_V1_PREFIXES: string[] = [
 
   // ── Trading ───────────────────────────────────────────────────────────
   "/v1/orders",
+  "/v1/futures",     // futures orders, positions, leverage, margin, trades
   "/v1/positions",
   "/v1/orderbook",   // user-specific endpoint in orders.ts (GET /orderbook/:sym)
   // Note: /v1/trades (public recent trades) is handled by v1PublicRouter

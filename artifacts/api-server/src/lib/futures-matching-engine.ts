@@ -257,11 +257,13 @@ export async function futurePlaceOrder(order: {
         continue;
       }
 
-      // Self-trade prevention: remove the maker and retry
+      // Self-trade prevention: skip the maker (leave it resting on the book)
       // Exception: bot↔bot trades are allowed (synthetic liquidity)
       if (maker.userId === order.userId && !(maker.isBot && order.isBot)) {
-        await removeFromBook(r, order.pairId, maker.id, maker.side);
-        continue;
+        // Do NOT remove from book — user's own resting order stays intact.
+        // Break matching at this level; a valid counterparty won't appear
+        // behind this self-order at the same or worse price.
+        break;
       }
 
       const fillQty   = Math.min(remaining, makerRemaining);

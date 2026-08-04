@@ -89,6 +89,27 @@ DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:kyc \
   || { warn "KYC seed had issues — check /tmp/zbx_seed_kyc.log"; cat /tmp/zbx_seed_kyc.log | tail -5; }
 
 echo ""
+# ── Step 7: Fee config & VIP tiers ──────────────────────────────────────────
+step "7/9  Fee configuration & VIP tiers"
+DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:fees \
+  > /tmp/zbx_seed_fees.log 2>&1 \
+  && ok "Fee config seeded — see /tmp/zbx_seed_fees.log" \
+  || { warn "Fee seed had issues — check /tmp/zbx_seed_fees.log"; cat /tmp/zbx_seed_fees.log | tail -5; }
+
+# ── Step 8: Copy trading profiles ───────────────────────────────────────────
+step "8/9  Copy trading trader profiles"
+DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:copy-trading \
+  > /tmp/zbx_seed_copy.log 2>&1 \
+  && ok "Copy traders seeded — see /tmp/zbx_seed_copy.log" \
+  || { warn "Copy trading seed had issues — check /tmp/zbx_seed_copy.log"; cat /tmp/zbx_seed_copy.log | tail -5; }
+
+# ── Step 9: Funding rates history ────────────────────────────────────────────
+step "9/9  Futures funding rates history"
+DATABASE_URL="$DATABASE_URL" pnpm --filter @workspace/scripts run seed:funding-rates \
+  > /tmp/zbx_seed_funding.log 2>&1 \
+  && ok "Funding rates seeded — see /tmp/zbx_seed_funding.log" \
+  || { warn "Funding rates seed had issues — check /tmp/zbx_seed_funding.log"; cat /tmp/zbx_seed_funding.log | tail -5; }
+
 echo -e "${G}  ══════════════════════════════════════════${NC}"
 echo -e "${G}  ✦  Full seed complete!${NC}"
 echo -e "${G}  ══════════════════════════════════════════${NC}"

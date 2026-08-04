@@ -966,6 +966,12 @@ r.delete("/futures/order/:id", bicryptoAuth, async (req: any, res: Response): Pr
 
 // ── GET /futures/position ─────────────────────────────────────────────
 // Supports ?status=closed for position history view.
+// Alias: /futures/positions (plural) → same handler as /futures/position
+r.get("/futures/positions", bicryptoAuth, (req: any, res: Response, next) => {
+  req.url = "/futures/position";
+  r.handle(req, res, next);
+});
+
 r.get("/futures/position", bicryptoAuth, async (req: any, res: Response): Promise<void> => {
   const u = req.bcUser;
   const currency = String(req.query.currency || "");

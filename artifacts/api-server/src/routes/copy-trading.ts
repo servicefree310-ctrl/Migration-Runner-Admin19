@@ -210,13 +210,81 @@ router.get("/copy/me/profile", requireAuth, async (req, res): Promise<void> => {
 const adminOnly = requireRole("admin", "superadmin");
 
 router.get("/admin/copy/traders", adminOnly, async (req, res): Promise<void> => {
+  const page  = Math.max(1, Number(req.query.page ?? 1));
+  const limit = Math.min(200, Math.max(1, Number(req.query.limit ?? 50)));
+  const offset = (page - 1) * limit;
+  const sort = typeof req.query.sort === "string" ? req.query.sort : "aum";
+  const search = typeof req.query.search === "string" ? req.query.search.trim().toLowerCase() : "";
+
+  const orderCol =
+    sort === "pnl30d"     ? desc(traderProfilesTable.pnl30dPct) :
+    sort === "pnl90d"     ? desc(traderProfilesTable.pnl90dPct) :
+    sort === "winrate"    ? desc(traderProfilesTable.winRatePct) :
+    sort === "followers"  ? desc(traderProfilesTable.followersCount) :
+    sort === "trades"     ? desc(traderProfilesTable.totalTrades) :
+    sort === "drawdown"   ? desc(traderProfilesTable.maxDrawdownPct) :
+    sort === "created"    ? desc(traderProfilesTable.createdAt) :
+                            desc(traderProfilesTable.aumUsd);
+
   const rows = await db.select({
     trader: traderProfilesTable,
     user: { id: usersTable.id, email: usersTable.email, name: usersTable.name },
   }).from(traderProfilesTable)
     .leftJoin(usersTable, eq(usersTable.id, traderProfilesTable.userId))
-    .orderBy(desc(traderProfilesTable.aumUsd))
-    .limit(500);
+    .orderBy(orderCol)
+    .limit(limit + 1)
+    .offset(offset);
+
+  const filtered = search
+    ? rows.filter((r) =>
+        r.trader.displayName.toLowerCase().includes(search) ||
+        r.user?.email?.toLowerCase().includes(search) ||
+        r.user?.name?.toLowerCase().includes(search)
+      )
+    : rows;
+
+  const hasMore = filtered.length > limit;
+  res.json({ items: filtered.slice(0, limit), hasMore, page, limit });
+});
+
+// GET /admin/copy/traders/:id — trader detail with follower count + recent relations
+router.get("/admin/copy/traders/:id", adminOnly, async (req, res): Promise<void> => {
+  const id = Number(req.params.id);
+  if (!Number.isFinite(id)) { res.status(400).json({ error: "bad id" }); return; }
+  const [row] = await db.select({
+    trader: traderProfilesTable,
+    user: { id: usersTable.id, email: usersTable.email, name: usersTable.name },
+  }).from(traderProfilesTable)
+    .leftJoin(usersTable, eq(usersTable.id, traderProfilesTable.userId))
+    .where(eq(traderProfilesTable.id, id));
+  if (!row) { res.status(404).json({ error: "not found" }); return; }
+
+  // Followers summary
+  const [followerStats] = await db.select({
+    active:  sql<number>`count(*) filter (where ${copyRelationsTable.status} = 'active')::int`,
+    stopped: sql<number>`count(*) filter (where ${copyRelationsTable.status} = 'stopped')::int`,
+    totalPnl: sql<string>`coalesce(sum(${copyRelationsTable.totalPnlUsd}), 0)::text`,
+    totalAlloc: sql<string>`coalesce(sum(${copyRelationsTable.allocationUsd}), 0)::text`,
+  }).from(copyRelationsTable).where(eq(copyRelationsTable.traderId, id));
+
+  res.json({ trader: row.trader, user: row.user, followerStats });
+});
+
+// GET /admin/copy/traders/:id/followers — detailed followers list
+router.get("/admin/copy/traders/:id/followers", adminOnly, async (req, res): Promise<void> => {
+  const id = Number(req.params.id);
+  if (!Number.isFinite(id)) { res.status(400).json({ error: "bad id" }); return; }
+  const limit = Math.min(200, Number(req.query.limit ?? 50));
+
+  const rows = await db.select({
+    relation: copyRelationsTable,
+    user: { id: usersTable.id, email: usersTable.email, name: usersTable.name },
+  }).from(copyRelationsTable)
+    .leftJoin(usersTable, eq(usersTable.id, copyRelationsTable.followerId))
+    .where(eq(copyRelationsTable.traderId, id))
+    .orderBy(desc(copyRelationsTable.startedAt))
+    .limit(limit);
+
   res.json({ items: rows });
 });
 
@@ -226,6 +294,18 @@ router.patch("/admin/copy/traders/:id", adminOnly, async (req, res): Promise<voi
   const updates: Record<string, unknown> = {};
   if (typeof req.body?.isVerified === "boolean") updates.isVerified = req.body.isVerified;
   if (typeof req.body?.isActive === "boolean")   updates.isActive   = req.body.isActive;
+  if (req.body?.performanceFeeBps != null) {
+    const fee = Number(req.body.performanceFeeBps);
+    if (!Number.isFinite(fee) || fee < 0 || fee > 5000) { res.status(400).json({ error: "performanceFeeBps 0-5000" }); return; }
+    updates.performanceFeeBps = fee;
+  }
+  if (req.body?.riskScore != null) {
+    const rs = Number(req.body.riskScore);
+    if (!Number.isFinite(rs) || rs < 0 || rs > 100) { res.status(400).json({ error: "riskScore 0-100" }); return; }
+    updates.riskScore = rs;
+  }
+  if (typeof req.body?.bio === "string") updates.bio = req.body.bio.slice(0, 500);
+  if (Array.isArray(req.body?.tags)) updates.tags = req.body.tags.slice(0, 10).map((t: unknown) => String(t).slice(0, 30));
   if (Object.keys(updates).length === 0) { res.status(400).json({ error: "nothing to update" }); return; }
   updates.updatedAt = new Date();
   const [row] = await db.update(traderProfilesTable).set(updates)
@@ -234,17 +314,99 @@ router.patch("/admin/copy/traders/:id", adminOnly, async (req, res): Promise<voi
   res.json({ trader: row });
 });
 
+// DELETE /admin/copy/traders/:id — permanently remove trader profile
+router.delete("/admin/copy/traders/:id", adminOnly, async (req, res): Promise<void> => {
+  const id = Number(req.params.id);
+  if (!Number.isFinite(id)) { res.status(400).json({ error: "bad id" }); return; }
+  // Stop all active relations first
+  await db.update(copyRelationsTable).set({ status: "stopped", stoppedAt: new Date() })
+    .where(and(eq(copyRelationsTable.traderId, id), eq(copyRelationsTable.status, "active")));
+  const [deleted] = await db.delete(traderProfilesTable)
+    .where(eq(traderProfilesTable.id, id)).returning({ id: traderProfilesTable.id });
+  if (!deleted) { res.status(404).json({ error: "not found" }); return; }
+  res.json({ ok: true, id: deleted.id });
+});
+
+// GET /admin/copy/relations — all relations with filters
+router.get("/admin/copy/relations", adminOnly, async (req, res): Promise<void> => {
+  const status = typeof req.query.status === "string" ? req.query.status : null;
+  const traderId = req.query.traderId ? Number(req.query.traderId) : null;
+  const limit = Math.min(200, Number(req.query.limit ?? 50));
+  const page  = Math.max(1, Number(req.query.page ?? 1));
+  const offset = (page - 1) * limit;
+
+  const conds = [];
+  if (status) conds.push(sql`${copyRelationsTable.status} = ${status}`);
+  if (traderId) conds.push(eq(copyRelationsTable.traderId, traderId));
+
+  const rows = await db.select({
+    relation: copyRelationsTable,
+    follower: { id: usersTable.id, email: usersTable.email, name: usersTable.name },
+    traderName: traderProfilesTable.displayName,
+  }).from(copyRelationsTable)
+    .leftJoin(usersTable, eq(usersTable.id, copyRelationsTable.followerId))
+    .leftJoin(traderProfilesTable, eq(traderProfilesTable.id, copyRelationsTable.traderId))
+    .where(conds.length ? and(...conds) : undefined)
+    .orderBy(desc(copyRelationsTable.startedAt))
+    .limit(limit + 1)
+    .offset(offset);
+
+  const hasMore = rows.length > limit;
+  res.json({ items: rows.slice(0, limit), hasMore, page });
+});
+
+// POST /admin/copy/relations/:id/force-stop — admin force-stop a copy relation
+router.post("/admin/copy/relations/:id/force-stop", adminOnly, async (req, res): Promise<void> => {
+  const id = Number(req.params.id);
+  if (!Number.isFinite(id)) { res.status(400).json({ error: "bad id" }); return; }
+  const [rel] = await db.select().from(copyRelationsTable).where(eq(copyRelationsTable.id, id));
+  if (!rel) { res.status(404).json({ error: "not found" }); return; }
+  if (rel.status !== "active") { res.json({ relation: rel, message: "already stopped" }); return; }
+  const [row] = await db.update(copyRelationsTable)
+    .set({ status: "stopped", stoppedAt: new Date() })
+    .where(eq(copyRelationsTable.id, id)).returning();
+  // Decrement trader follower count
+  await db.update(traderProfilesTable).set({
+    followersCount: sql`GREATEST(0, ${traderProfilesTable.followersCount} - 1)`,
+    aumUsd: sql`GREATEST(0, ${traderProfilesTable.aumUsd} - ${rel.allocationUsd})`,
+  }).where(eq(traderProfilesTable.id, rel.traderId));
+  res.json({ relation: row });
+});
+
+// GET /admin/copy/stats — aggregate stats dashboard
 router.get("/admin/copy/stats", adminOnly, async (req, res): Promise<void> => {
   const [stats] = await db.select({
     totalTraders: sql<number>`count(*)::int`,
     activeTraders: sql<number>`count(*) filter (where ${traderProfilesTable.isActive})::int`,
+    verifiedTraders: sql<number>`count(*) filter (where ${traderProfilesTable.isVerified})::int`,
     totalFollowers: sql<number>`coalesce(sum(${traderProfilesTable.followersCount}), 0)::int`,
     totalAum: sql<string>`coalesce(sum(${traderProfilesTable.aumUsd}), 0)::text`,
+    totalPnlUsd: sql<string>`coalesce(sum(${traderProfilesTable.totalPnlUsd}), 0)::text`,
+    avgWinRate: sql<string>`coalesce(avg(${traderProfilesTable.winRatePct}), 0)::text`,
+    avgPnl30d: sql<string>`coalesce(avg(${traderProfilesTable.pnl30dPct}), 0)::text`,
   }).from(traderProfilesTable);
+
   const [relStats] = await db.select({
     activeRelations: sql<number>`count(*) filter (where ${copyRelationsTable.status} = 'active')::int`,
+    stoppedRelations: sql<number>`count(*) filter (where ${copyRelationsTable.status} = 'stopped')::int`,
+    totalRelations: sql<number>`count(*)::int`,
+    totalCopiedPnl: sql<string>`coalesce(sum(${copyRelationsTable.totalPnlUsd}), 0)::text`,
+    totalAlloc: sql<string>`coalesce(sum(case when ${copyRelationsTable.status} = 'active' then ${copyRelationsTable.allocationUsd} else 0 end), 0)::text`,
   }).from(copyRelationsTable);
-  res.json({ ...stats, ...relStats });
+
+  // Top performers (top 5 by 30d PnL)
+  const topPerformers = await db.select({
+    id: traderProfilesTable.id,
+    displayName: traderProfilesTable.displayName,
+    pnl30dPct: traderProfilesTable.pnl30dPct,
+    followersCount: traderProfilesTable.followersCount,
+    aumUsd: traderProfilesTable.aumUsd,
+  }).from(traderProfilesTable)
+    .where(eq(traderProfilesTable.isActive, true))
+    .orderBy(desc(traderProfilesTable.pnl30dPct))
+    .limit(5);
+
+  res.json({ ...stats, ...relStats, topPerformers });
 });
 
 export default router;

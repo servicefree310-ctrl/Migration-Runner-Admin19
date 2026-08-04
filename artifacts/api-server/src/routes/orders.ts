@@ -1009,6 +1009,59 @@ router.post("/orders/:id/cancel", requireAuth, async (req, res): Promise<void> =
   }
 });
 
+// RESTful DELETE /orders/:id — same as POST /orders/:id/cancel
+router.delete("/orders/:id", requireAuth, async (req, res): Promise<void> => {
+  const userId = req.user!.id;
+  const id = Number(req.params.id);
+  if (!Number.isFinite(id)) { res.status(400).json({ error: "invalid order id" }); return; }
+  try {
+    const order = await cancelSpotOrderById(userId, id);
+    res.json(order);
+  } catch (e: any) {
+    if (e?.code) { res.status(e.code).json({ error: e.message }); return; }
+    throw e;
+  }
+});
+
+// DELETE /orders — bulk cancel all open orders for a symbol (or all symbols)
+// Query: ?symbol=BTCUSDT (optional) or ?pairId=1 (optional)
+router.delete("/orders", requireAuth, async (req, res): Promise<void> => {
+  const userId = req.user!.id;
+  const symbol = typeof req.query.symbol === "string" ? req.query.symbol.toUpperCase() : null;
+  const pairIdQ = req.query.pairId ? Number(req.query.pairId) : null;
+
+  // Resolve pairId from symbol if given
+  let pairId: number | null = pairIdQ;
+  if (!pairId && symbol) {
+    const [pair] = await db.select({ id: pairsTable.id })
+      .from(pairsTable)
+      .where(sql`upper(symbol) = ${symbol}`)
+      .limit(1);
+    if (!pair) { res.status(404).json({ error: "Pair not found" }); return; }
+    pairId = pair.id;
+  }
+
+  // Find open orders for this user (and optionally this pair)
+  const statusCond = or(eq(ordersTable.status, "open"), eq(ordersTable.status, "partial"), eq(ordersTable.status, "pending_trigger"))!;
+  const cond = pairId
+    ? and(eq(ordersTable.userId, userId), eq(ordersTable.pairId, pairId), statusCond)
+    : and(eq(ordersTable.userId, userId), statusCond);
+
+  const openOrders = await db.select({ id: ordersTable.id }).from(ordersTable).where(cond);
+  if (openOrders.length === 0) { res.json({ cancelled: 0 }); return; }
+
+  let cancelled = 0;
+  for (const o of openOrders) {
+    try {
+      await cancelSpotOrderById(userId, o.id);
+      cancelled++;
+    } catch {
+      // ignore individual failures (race conditions)
+    }
+  }
+  res.json({ cancelled, total: openOrders.length });
+});
+
 /**
  * Operator-only force-cancel. Mirrors {@link cancelSpotOrderById} but does
  * NOT enforce userId match and DOES allow cancelling bot orders. The caller
